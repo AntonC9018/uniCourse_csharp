@@ -1,0 +1,8 @@
+# Pull-request previews only; GitHub Pages serves the public site.
+[build]
+command = "bash course_maintenance/preview/build.sh"
+publish = "preview-site"
+ignore = "test \"$CONTEXT\" != deploy-preview"
+
+[build.environment]
+NODE_VERSION = "22"
