@@ -48,8 +48,18 @@
     "enforce_admins": false,
     "pages_url": "https://csharp.curmanschii.top"
   },
+  "videos": {},
   "navigation": {
     "group_labels": {
+      "videos": {
+        "ru": "Видео"
+      },
+      "csharp": {
+        "ru": "C#"
+      },
+      "design-patterns": {
+        "ru": "Паттерны проектирования"
+      },
       "labs": {
         "ru": "Лабораторные работы"
       }
@@ -86,6 +96,13 @@
           "/ru/labs/design/field-mask/"
         ],
         "contains": "Field Mask"
+      },
+      {
+        "label": "video notes",
+        "paths": [
+          "/ru/videos/csharp/qso1hedgkt8/"
+        ],
+        "contains": ".NET"
       },
       {
         "label": "search markup",
