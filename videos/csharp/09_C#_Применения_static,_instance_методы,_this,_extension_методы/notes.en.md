@@ -23,7 +23,7 @@ The terms needed for that journey are:
 - **Scope, local function, capture, and shadowing:** scope is where a name can be used; a local function is declared inside another function; capture lets it use enclosing local data; shadowing is a name collision in which one declaration hides another.
 - **Command-line arguments, builder pattern, and encapsulation:** command-line arguments are inputs passed when launching a program; a builder assembles or configures something through successive operations; encapsulation controls how an object's data is accessed. These topics are named to mark later course material.
 
-The [static-class lab](../../../labs/1_basic/15_static_class.md) asks you to move existing functions into a `Functions` class in a new file. The [instance-method lab](../../../labs/1_basic/16_method.md) applies the receiver conversion to a library abstraction. These are related exercises, not committed copies of the combat program.
+The [static-class lab](../../../labs/1_basic/18_static_class.md) asks you to move existing functions into a `Functions` class in a new file. The [instance-method lab](../../../labs/1_basic/19_method.md) applies the receiver conversion to a library abstraction. These are related exercises, not committed copies of the combat program.
 
 No exact committed combat-source file was available in the inspected checkout. Every sample below is a simplified reconstruction of its linked video state, not an exact committed program. The immutable transcript is supporting evidence for the recording, not a combat-source commit.
 

@@ -27,7 +27,7 @@ Vocabularul de care vei avea nevoie:
 - **Null, referință nullable și tipar non-null:** `null` înseamnă că nu există obiect referit; `?` permite acea absență într-o declarație de tip de referință; `is not null` sau `is { }` testează prezența unei valori. Tiparul de proprietate gol `{ }` este sintaxa celui de-al doilea tipar.
 - **Interfață:** un contract pe care tipuri diferite îl pot implementa; este menționată la final ca alternativă parțială, fără a fi dezvoltată aici.
 
-Pentru practică anterioară cu metode de instanță, vezi [laboratorul despre metode de instanță](../../../labs/1_basic/16_method.md). Polimorfismul și interfețele sunt dezvoltate separat; [laboratorul despre polimorfism și interfețe](../../../labs/1_basic/18_interface.md) este un studiu suplimentar opțional, **nu material predat în acest videoclip**.
+Pentru practică anterioară cu metode de instanță, vezi [laboratorul despre metode de instanță](../../../labs/1_basic/19_method.md). Polimorfismul și interfețele sunt dezvoltate separat; [laboratorul despre polimorfism și interfețe](../../../labs/1_basic/21_interface.md) este un studiu suplimentar opțional, **nu material predat în acest videoclip**.
 
 Exemplele de mai jos sunt reconstrucții scurte ale **stărilor din videoclipul** legat, cu nume explicative și cu ieșire. Nu a fost identificat niciun fișier sursă corespunzător în checkout-ul deținut, deci acestea nu sunt prezentate ca instantane exacte ale depozitului. Fiecare exemplu își are ca scop explicația modificării locale sale; versiunile succesive înlocuiesc definițiile anterioare.
 

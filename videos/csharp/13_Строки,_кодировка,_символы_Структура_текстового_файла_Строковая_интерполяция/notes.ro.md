@@ -23,7 +23,7 @@ Termenii folosiți pe parcurs sunt:
 - **Concatenare, `string.Concat`, metodă statică și instantaneu:** concatenarea alipește bucăți de text. `string.Concat` este o metodă statică, apelată pe tip și nu pe o instanță, care alipește argumentele sale. Un instantaneu păstrează textul obținut la momentul construirii.
 - **.NET, `Console.WriteLine` și `ToString`:** .NET furnizează runtime-ul și bibliotecile folosite aici. `Console.WriteLine` scrie o valoare urmată de un terminator de linie. `ToString` obține reprezentarea textuală a unei valori.
 
-Pentru exerciții înrudite anterioare, [laboratorul de intrare în consolă](../../../labs/1_basic/08_input.md) acoperă citirea șirurilor și conversia textului numeric în numere. Este o lecție separată, nu un exercițiu demonstrat în această înregistrare.
+Pentru exerciții înrudite anterioare, [laboratorul de intrare în consolă](../../../labs/1_basic/10_input.md) acoperă citirea șirurilor și conversia textului numeric în numere. Este o lecție separată, nu un exercițiu demonstrat în această înregistrare.
 
 **Domeniul de aplicare:** [00:03:43](https://www.youtube.com/watch?v=dTbrzEXPH-s&t=223s) regulile detaliate pentru trunchiere sunt amânate. [00:09:14](https://www.youtube.com/watch?v=dTbrzEXPH-s&t=554s) algoritmii interni ai codificărilor Unicode sunt, de asemenea, omiși intenționat. Aici scopul este să înțelegi reprezentarea, să recunoști octeții fișierului și să folosești sintaxa de bază pentru construirea șirurilor. Fragmentele de mai jos sunt reconstrucții simplificate ale stărilor din videoclipul legat; nu a fost disponibilă în checkout-ul deținut nicio sursă de lecție corespunzătoare.
 

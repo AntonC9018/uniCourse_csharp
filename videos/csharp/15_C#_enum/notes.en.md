@@ -21,7 +21,7 @@ The terms used along the way are:
 - **Assertion, diagnostic, and exception:** an assertion checks an assumption during development. `Debug.Assert` and `Debug.Fail` report diagnostics; an exception interrupts normal execution and can terminate the program when unhandled.
 - **Array and Count sentinel:** an array stores a fixed number of entries. A sentinel is a special marker; a final `Count` member can mark the number of real choices under a consecutive, zero-based numbering convention.
 
-The [enum lab](../../../labs/1_basic/09_enum.md) provides a separate traffic-light exercise. All code below is a short reconstruction of the linked video state, with corrections identified where necessary. No inspected committed source contains these exact bomb-program states, so the samples are not presented as commit-exact code.
+The [enum lab](../../../labs/1_basic/11_enum.md) provides a separate traffic-light exercise. All code below is a short reconstruction of the linked video state, with corrections identified where necessary. No inspected committed source contains these exact bomb-program states, so the samples are not presented as commit-exact code.
 
 # Start with a string
 
@@ -638,7 +638,7 @@ No. Omitted values continue from 5, so the sentinel follows the numeric sequence
 
 The lesson constructs a representation and a conversion function, rather than solving the full bomb-defusal rules. [00:04:32](https://www.youtube.com/watch?v=LLfU1a7pTxg&t=272s) Text conversion is briefly postponed and then implemented. [00:11:51](https://www.youtube.com/watch?v=LLfU1a7pTxg&t=711s) More involved switch syntax is deferred. [00:21:29](https://www.youtube.com/watch?v=LLfU1a7pTxg&t=1289s) The modular-arithmetic application is skipped; the required technique is conversion between an enum and its underlying integer.
 
-For practice beyond the worked video example, use the [enum lab](../../../labs/1_basic/09_enum.md). It asks you to model a traffic light, map each color to an action, print the action, advance the state, and demonstrate cycling. This is a separate exercise, not code implemented in this video. Keep display labels separate from enum member names, and remember that casting does not validate a choice.
+For practice beyond the worked video example, use the [enum lab](../../../labs/1_basic/11_enum.md). It asks you to model a traffic light, map each color to an action, print the action, advance the state, and demonstrate cycling. This is a separate exercise, not code implemented in this video. Keep display labels separate from enum member names, and remember that casting does not validate a choice.
 
 # Code history trail
 

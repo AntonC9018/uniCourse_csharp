@@ -22,7 +22,7 @@ The terms used along the way are:
 - **Concatenation, `string.Concat`, static method, and snapshot:** concatenation joins text pieces. `string.Concat` is a static method, called on the type rather than an instance, that joins its arguments. A snapshot holds the text obtained at construction time.
 - **.NET, `Console.WriteLine`, and `ToString`:** .NET supplies the runtime and libraries used here. `Console.WriteLine` writes a value followed by a line ending. `ToString` obtains a value's textual representation.
 
-For related earlier practice, the [console input lab](../../../labs/1_basic/08_input.md) covers reading strings and converting numeric text to numbers. It is a separate lesson, not an exercise demonstrated in this recording.
+For related earlier practice, the [console input lab](../../../labs/1_basic/10_input.md) covers reading strings and converting numeric text to numbers. It is a separate lesson, not an exercise demonstrated in this recording.
 
 **Scope:** [00:03:43](https://www.youtube.com/watch?v=dTbrzEXPH-s&t=223s) the detailed rules for truncation are deferred. [00:09:14](https://www.youtube.com/watch?v=dTbrzEXPH-s&t=554s) the internal algorithms of Unicode encodings are also deliberately omitted. Here the goal is to understand representation, recognize file bytes, and use basic string-building syntax. The snippets below are simplified reconstructions of the linked video states; no matching committed lesson source was available in the owned checkout.
 

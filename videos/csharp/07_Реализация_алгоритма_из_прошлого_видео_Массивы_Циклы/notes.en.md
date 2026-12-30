@@ -34,7 +34,7 @@ The terms used along that construction are:
 - **Scope boundaries only — null and integer overflow:** null means no object reference; integer overflow means an arithmetic result exceeds the range of its integer type. Handling either is outside the implementation developed here.
 - **Compiler, IDE, and debugger:** the compiler checks and translates source. The IDE is the editing environment that offers syntax suggestions and diagnostics. The debugger lets the recording trace calls and values.
 
-The [algorithm lab](../../../labs/1_basic/11_algorithms.md) supplies the preceding task context. The [algorithm implementation lab](../../../labs/1_basic/12_algorithms_code.md) is the companion exercise; the [functions lab](../../../labs/1_basic/05_functions.md) and [basic techniques lab](../../../labs/1_basic/10_basic.md) provide related practice with argument copies and result storage. These links identify lab documents, not commits of the recorded program.
+The [algorithm lab](../../../labs/1_basic/13_algorithms.md) supplies the preceding task context. The [algorithm implementation lab](../../../labs/1_basic/14_algorithms_code.md) is the companion exercise; the [functions lab](../../../labs/1_basic/05_functions.md) and [basic techniques lab](../../../labs/1_basic/06_basic.md) provide related practice with argument copies and result storage. These links identify lab documents, not commits of the recorded program.
 
 [00:00:11](https://www.youtube.com/watch?v=VhA2OupAYRc&t=11s) An **interface** describes what enters and what comes back. [00:00:17](https://www.youtube.com/watch?v=VhA2OupAYRc&t=17s) Here the input is an array of numbers, so arrays must be understood before declaring the parameter. [00:00:26](https://www.youtube.com/watch?v=VhA2OupAYRc&t=26s) The output is one number. This example chooses `int[]` for the input and `int` for the result; the return type describes the result, not the entire input array.
 
@@ -736,9 +736,9 @@ The address drawings explain references, element offsets, and temporary variable
 
 The demonstrated input is an integer array containing 6, 8, and 5, with a valid object reference. Empty-array behavior can be reasoned from the pre-tested guard, but no empty-array run is reported. Null means the absence of an object reference; integer overflow means an arithmetic result outside the integer type's range. Null-input handling and overflow policy are not developed in this recording.
 
-For optional practice beyond the video, use the [algorithm implementation lab](../../../labs/1_basic/12_algorithms_code.md). It asks for algorithm-only functions with console output in the main code, arrays created by the caller, and versions using while and for. Its output-array instructions apply to algorithms needing an output array; this lesson's sum instead returns a single number. The lab's optional assertions and exceptions belong to later material, not prerequisites for following this video.
+For optional practice beyond the video, use the [algorithm implementation lab](../../../labs/1_basic/14_algorithms_code.md). It asks for algorithm-only functions with console output in the main code, arrays created by the caller, and versions using while and for. Its output-array instructions apply to algorithms needing an output array; this lesson's sum instead returns a single number. The lab's optional assertions and exceptions belong to later material, not prerequisites for following this video.
 
-The [functions lab](../../../labs/1_basic/05_functions.md) and [basic techniques lab](../../../labs/1_basic/10_basic.md) offer further questions about separate parameter variables, copied argument values, and storing a returned result. Those documents provide practice, rather than exact recorded source snapshots.
+The [functions lab](../../../labs/1_basic/05_functions.md) and [basic techniques lab](../../../labs/1_basic/06_basic.md) offer further questions about separate parameter variables, copied argument values, and storing a returned result. Those documents provide practice, rather than exact recorded source snapshots.
 
 ## Recorded code history
 

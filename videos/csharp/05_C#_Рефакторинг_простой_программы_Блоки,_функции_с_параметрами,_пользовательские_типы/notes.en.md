@@ -19,7 +19,7 @@ The vocabulary used along the way is:
 - **`ref`, alias, and `out`:** explicitly passing a variable with `ref` makes the parameter another way to access the caller's storage. `out` is a separate output-parameter mode; it is not introduced by the return-value trace in this lesson.
 - **Class, reference type, object, and reference:** a class instance is an object in dynamic storage. A reference-type variable holds a reference to that object. Copying the reference lets two variables reach one object.
 
-The [functions lab](../../../labs/1_basic/05_functions.md) supplies follow-up questions about parameter copies and returned expressions. The [program-improvement lab](../../../labs/1_basic/13_improvement_techniques.md) later combines grouping data and extracting functions with arrays and loops; those latter techniques are beyond this recording.
+The [functions lab](../../../labs/1_basic/05_functions.md) supplies follow-up questions about parameter copies and returned expressions. The [program-improvement lab](../../../labs/1_basic/16_improvement_techniques.md) later combines grouping data and extracting functions with arrays and loops; those latter techniques are beyond this recording.
 
 The examples below are short reconstructions of the linked video states. No inspected source commit contains this exact sequence of classroom edits. An inspected, commit-pinned related example is identified separately near the end; it is not presented as the recorded program.
 
@@ -686,7 +686,7 @@ This lets one rule explain both examples without confusing a copied object refer
 
 The calculation counts horizontal and vertical steps in the illustrated grid. The recording does not implement a full game, obstacle-aware path finding, diagonal movement, arrays, or a loop over entities. Its memory boxes explain scope, argument copying, returning, and shared-object mutation. Exact layout, compiler optimizations, and a complete account of memory management are outside that model. The return-value passages do not teach output parameters or console input parsing.
 
-For optional practice beyond this recording, use the [functions lab](../../../labs/1_basic/05_functions.md) to reason through local variables, calls, return types, and nested expressions. Its recursion exercise goes further than this lesson. The [program-improvement lab](../../../labs/1_basic/13_improvement_techniques.md) applies grouped data and extracted functions to a library of books, together with arrays and loops not taught here.
+For optional practice beyond this recording, use the [functions lab](../../../labs/1_basic/05_functions.md) to reason through local variables, calls, return types, and nested expressions. Its recursion exercise goes further than this lesson. The [program-improvement lab](../../../labs/1_basic/16_improvement_techniques.md) applies grouped data and extracted functions to a library of books, together with arrays and loops not taught here.
 
 An inspected [related repository example at commit d5af1fb](https://github.com/AntonC9018/uniCourse_csharp/blob/d5af1fb372be56a453e3b139990013c28e50198c/examples/property_dict/Subclassing.cs) also accepts two grouped positions. Its relevant fragment, shortened from that committed file, is:
 

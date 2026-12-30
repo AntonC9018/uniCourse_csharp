@@ -24,7 +24,7 @@ Termenii necesari pentru acest parcurs sunt:
 - **Domeniu, funcție locală, captură și ascundere:** domeniul spune unde poate fi folosit un nume; o funcție locală este declarată în interiorul altei funcții; captura îi permite să folosească datele locale din jur; ascunderea este o coliziune de nume în care o declarație o maschează pe alta.
 - **Argumente de linie de comandă, pattern Builder și încapsulare:** argumentele de linie de comandă sunt intrări transmise la pornirea unui program; un builder asamblează sau configurează ceva prin operații succesive; încapsularea controlează modul în care sunt accesate datele unui obiect. Aceste subiecte sunt numite pentru a marca material ulterior din curs.
 
-Laboratorul [clasă statică](../../../labs/1_basic/15_static_class.md) cere să mutați funcțiile existente într-o clasă `Functions` într-un fișier nou. Laboratorul [metodă de instanță](../../../labs/1_basic/16_method.md) aplică conversia la receptor unei abstracții de bibliotecă. Sunt exerciții înrudite, nu copii angajate ale programului de luptă.
+Laboratorul [clasă statică](../../../labs/1_basic/18_static_class.md) cere să mutați funcțiile existente într-o clasă `Functions` într-un fișier nou. Laboratorul [metodă de instanță](../../../labs/1_basic/19_method.md) aplică conversia la receptor unei abstracții de bibliotecă. Sunt exerciții înrudite, nu copii angajate ale programului de luptă.
 
 Nu a fost disponibil niciun fișier sursă de luptă angajat exact în checkoutul verificat. Toate exemplele de mai jos sunt reconstrucții simplificate ale stării legate din videoclip, nu un program angajat exact. Transcrierea imutabilă este o dovadă de sprijin pentru înregistrare, nu un commit de sursă de luptă.
 

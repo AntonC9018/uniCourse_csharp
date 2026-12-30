@@ -23,7 +23,7 @@ The vocabulary used throughout the lesson is:
 - **Object, instance, receiver, hidden parameter, and `this`:** an object is an instance of a type; the receiver is the object on which a method is called; an instance method conceptually receives that object as a hidden parameter; `this` names the current receiver.
 - **The syntax used in the samples:** parentheses delimit parameter or argument lists, braces delimit bodies, a semicolon ends a statement, and a dot selects a member. `Console.WriteLine` prints a line; quoted text is a string; `new` creates an object.
 
-For practice, the related course documents are the [functions lab](../../../labs/1_basic/05_functions.md), [static-class lab](../../../labs/1_basic/15_static_class.md), and [instance-method lab](../../../labs/1_basic/16_method.md). They are practice documents, not snapshots of the demonstration.
+For practice, the related course documents are the [functions lab](../../../labs/1_basic/05_functions.md), [static-class lab](../../../labs/1_basic/18_static_class.md), and [instance-method lab](../../../labs/1_basic/19_method.md). They are practice documents, not snapshots of the demonstration.
 
 The review assumes the earlier lessons on variables, types, objects, and references. [00:00:20](https://www.youtube.com/watch?v=L62Og-Y4poE&t=20s) The meaning of `static` is postponed during the opening syntax review and addressed later in this video. [00:12:59](https://www.youtube.com/watch?v=L62Og-Y4poE&t=779s) The purpose of an integer entry-point result and the details of command-line arguments are left for later study. Network access, file reading, and console input are motivations here, not implementations taught in this recording.
 

@@ -24,7 +24,7 @@ The vocabulary below is a preview. Each idea is explained again when it becomes 
 - **Optional practice vocabulary:** a contract check verifies a required condition; an assertion checks an expected condition, and an exception reports a failure. These are mentioned only in the follow-up study material.
 - **Object, address, and reference:** an object groups related data. An address identifies where it resides in memory; a reference lets the program reach that object through a value passed separately.
 
-The repository's [Algorithms lab](../../../labs/1_basic/11_algorithms.md) identifies this recording. The [C# implementation lab](../../../labs/1_basic/12_algorithms_code.md) is a later practice assignment, not an implementation completed in this video.
+The repository's [Algorithms lab](../../../labs/1_basic/13_algorithms.md) identifies this recording. The [C# implementation lab](../../../labs/1_basic/14_algorithms_code.md) is a later practice assignment, not an implementation completed in this video.
 
 The recording concentrates on constructing and explaining algorithms. It demonstrates how the summing steps map to code, but does not create, build, or run a project. Detailed file splitting, buffered reading, and a complete file-processing program remain outside its scope.
 
@@ -471,7 +471,7 @@ The limits of the recording are:
 - [00:26:41](https://www.youtube.com/watch?v=C6plSGSYuyc&t=1601s) File splitting is outlined rather than implemented completely.
 - [00:30:42](https://www.youtube.com/watch?v=C6plSGSYuyc&t=1842s) The memory-cell picture explains an algorithm's structure; it does not prescribe a runtime memory layout.
 
-**Further practice, not taught in this video:** the [C# implementation lab](../../../labs/1_basic/12_algorithms_code.md) asks for an algorithm function that works only with its parameters and does not print. Arrays, including the output array, are created by the main function and passed in; the algorithm writes its answer into the output array, and only the main function prints. Practice versions use both while and for loops. These requirements extend the current recording into an implementation exercise.
+**Further practice, not taught in this video:** the [C# implementation lab](../../../labs/1_basic/14_algorithms_code.md) asks for an algorithm function that works only with its parameters and does not print. Arrays, including the output array, are created by the main function and passed in; the algorithm writes its answer into the output array, and only the main function prints. Practice versions use both while and for loops. These requirements extend the current recording into an implementation exercise.
 
 That later lab also proposes optional **contract checks**, checks that the arrays have acceptable lengths, using an assertion or an exception. An assertion checks an expected condition; an exception reports a failure through the language's error mechanism. These techniques belong to later material. Additional practice includes counting values above a threshold, finding one or two largest values, generating primes, or calculating Fibonacci numbers. None is required to understand this video's decomposition.
 

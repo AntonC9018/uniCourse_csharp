@@ -26,7 +26,7 @@ The vocabulary you will need is:
 - **Null, nullable reference, and non-null pattern:** `null` means no referenced object; `?` allows that absence in a reference-type declaration; `is not null` or `is { }` tests for a present value. The empty property pattern `{ }` is the latter pattern's syntax.
 - **Interface:** a contract that different types can implement; it is mentioned at the end as a partial alternative, not developed here.
 
-For earlier practice with instance methods, see the [instance-method lab](../../../labs/1_basic/16_method.md). Polymorphism and interfaces are developed separately; the [polymorphism and interfaces lab](../../../labs/1_basic/18_interface.md) is optional further study, **not material taught in this video**.
+For earlier practice with instance methods, see the [instance-method lab](../../../labs/1_basic/19_method.md). Polymorphism and interfaces are developed separately; the [polymorphism and interfaces lab](../../../labs/1_basic/21_interface.md) is optional further study, **not material taught in this video**.
 
 The samples below are short reconstructions of the linked **video states**, with explanatory names and output. No matching committed source file was identified in the owned checkout, so these are not presented as exact repository snapshots. Each sample is meant to explain its local change; successive versions replace earlier definitions.
 
