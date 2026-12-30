@@ -34,7 +34,7 @@ Nu a fost disponibil niciun fișier sursă de luptă angajat exact în checkoutu
 
 [00:00:33](https://www.youtube.com/watch?v=UVLUbfcCcG0&t=33s) **Instrucțiunile de nivel superior** sunt instrucțiuni scrise direct în fișierul sursă principal, în afara unei metode declarate explicit. Ele se execută din **punctul de intrare** generat la pornirea programului. Numele de fișier `Program.cs` este convențional; important este codul său de nivel superior.
 
-[Transcrierea imutabilă corespunzătoare](https://github.com/AntonC9018/uniCourse_csharp/blob/4814706ae2fafbc797829239a33afc2eeefa29e8/videos/csharp/09_C%23_Применения_static,_instance_методы,_this,_extension_методы/internal/transcript.md) consemnează construcția inițială. Această stare de început scurtată combină o instrucțiune executabilă cu o declarație de clasă:
+[Transcrierea imutabilă corespunzătoare](https://github.com/AntonC9018/uniCourse_csharp/blob/d614717d84d652df872b254310e076c0222ed27c/videos/csharp/09_C%23_Применения_static,_instance_методы,_this,_extension_методы/internal/transcript.md) consemnează construcția inițială. Această stare de început scurtată combină o instrucțiune executabilă cu o declarație de clasă:
 
 ```csharp
 // Program.cs — before splitting

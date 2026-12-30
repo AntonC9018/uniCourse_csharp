@@ -33,7 +33,7 @@ No exact committed combat-source file was available in the inspected checkout. E
 
 [00:00:33](https://www.youtube.com/watch?v=UVLUbfcCcG0&t=33s) **Top-level statements** are instructions written directly in the main source file, outside an explicitly declared method. They execute from the generated **entry point** when the program starts. The filename `Program.cs` is conventional; the important feature is its top-level code.
 
-The [related immutable transcript](https://github.com/AntonC9018/uniCourse_csharp/blob/4814706ae2fafbc797829239a33afc2eeefa29e8/videos/csharp/09_C%23_Применения_static,_instance_методы,_this,_extension_методы/internal/transcript.md) records the opening construction. This shortened starting state combines an executable instruction with a class declaration:
+The [related immutable transcript](https://github.com/AntonC9018/uniCourse_csharp/blob/d614717d84d652df872b254310e076c0222ed27c/videos/csharp/09_C%23_Применения_static,_instance_методы,_this,_extension_методы/internal/transcript.md) records the opening construction. This shortened starting state combines an executable instruction with a class declaration:
 
 ```csharp
 // Program.cs — before splitting

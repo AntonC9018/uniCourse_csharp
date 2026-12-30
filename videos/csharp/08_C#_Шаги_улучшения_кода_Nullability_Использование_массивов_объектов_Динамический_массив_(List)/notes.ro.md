@@ -32,7 +32,7 @@ Nu a fost disponibil niciun commit exact al sursei de luptă în dovezile verifi
 
 ## Tablouri și prima rundă de luptă
 
-[00:00:00](https://www.youtube.com/watch?v=zeuNRQBdwuY&t=0s) Un **tablou** este o stocare de lungime fixă pentru valori de un singur tip de element. În această reconstrucție a stării inițiale din videoclip, `int[]` este tipul, `health` este numele variabilei, `new` creează obiectul tablou, iar `3` îi alege lungimea. [Tranzcrierea imutabilă aferentă](https://github.com/AntonC9018/uniCourse_csharp/blob/4814706ae2fafbc797829239a33afc2eeefa29e8/videos/csharp/08_C%23_Шаги_улучшения_кода_Nullability_Использование_массивов_объектов_Динамический_массив_%28List%29/internal/transcript.md) înregistrează această explicație inițială; exemplul de mai jos reconstruiește starea din videoclip, nu un program din commit:
+[00:00:00](https://www.youtube.com/watch?v=zeuNRQBdwuY&t=0s) Un **tablou** este o stocare de lungime fixă pentru valori de un singur tip de element. În această reconstrucție a stării inițiale din videoclip, `int[]` este tipul, `health` este numele variabilei, `new` creează obiectul tablou, iar `3` îi alege lungimea. [Tranzcrierea imutabilă aferentă](https://github.com/AntonC9018/uniCourse_csharp/blob/d614717d84d652df872b254310e076c0222ed27c/videos/csharp/08_C%23_Шаги_улучшения_кода_Nullability_Использование_массивов_объектов_Динамический_массив_%28List%29/internal/transcript.md) înregistrează această explicație inițială; exemplul de mai jos reconstruiește starea din videoclip, nu un program din commit:
 
 ```csharp
 int[] health = new int[3];

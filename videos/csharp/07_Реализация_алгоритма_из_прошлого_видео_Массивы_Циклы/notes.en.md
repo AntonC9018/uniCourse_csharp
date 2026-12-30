@@ -51,7 +51,7 @@ static int SumNumbers(int[] r)
 
 No inspected committed source file holds these exact intermediate programs. All samples below are simplified reconstructions with readable names; the pinned transcript records their explanations and the timestamp links locate their video states. They are not claimed as independently compiled or executed tests.
 
-[recorded-transcript]: https://github.com/AntonC9018/uniCourse_csharp/blob/4814706ae2fafbc797829239a33afc2eeefa29e8/videos/csharp/07_%D0%A0%D0%B5%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F_%D0%B0%D0%BB%D0%B3%D0%BE%D1%80%D0%B8%D1%82%D0%BC%D0%B0_%D0%B8%D0%B7_%D0%BF%D1%80%D0%BE%D1%88%D0%BB%D0%BE%D0%B3%D0%BE_%D0%B2%D0%B8%D0%B4%D0%B5%D0%BE_%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2%D1%8B_%D0%A6%D0%B8%D0%BA%D0%BB%D1%8B/internal/transcript.md
+[recorded-transcript]: https://github.com/AntonC9018/uniCourse_csharp/blob/d614717d84d652df872b254310e076c0222ed27c/videos/csharp/07_%D0%A0%D0%B5%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F_%D0%B0%D0%BB%D0%B3%D0%BE%D1%80%D0%B8%D1%82%D0%BC%D0%B0_%D0%B8%D0%B7_%D0%BF%D1%80%D0%BE%D1%88%D0%BB%D0%BE%D0%B3%D0%BE_%D0%B2%D0%B8%D0%B4%D0%B5%D0%BE_%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2%D1%8B_%D0%A6%D0%B8%D0%BA%D0%BB%D1%8B/internal/transcript.md
 
 ## A list becomes a contiguous array
 
