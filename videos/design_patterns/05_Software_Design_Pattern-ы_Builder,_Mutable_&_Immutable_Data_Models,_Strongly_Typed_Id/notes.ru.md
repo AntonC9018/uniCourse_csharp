@@ -40,7 +40,7 @@
 
 [00:00:16](https://www.youtube.com/watch?v=lIKqnGtzQrA&t=16s) **Доменная модель** фиксирует то, о чём говорит программа. Объявите Citizen для жителя и Home для места проживания, прежде чем проектировать механизм создания. На [00:00:31](https://www.youtube.com/watch?v=lIKqnGtzQrA&t=31s) житель без дома мотивирует разрешение ссылке на дом отсутствовать. На [00:00:39](https://www.youtube.com/watch?v=lIKqnGtzQrA&t=39s) адрес дома — это просто строка; структурированный тип адреса отвлёк бы от строителя. Имя и возраст — обычные данные жителя ([00:00:46](https://www.youtube.com/watch?v=lIKqnGtzQrA&t=46s)).
 
-[Связанное состояние исходного кода](https://github.com/AntonC9018/uniCourse_csharp/blob/c79a3523fbee1e5fc4916628888cf269c26a0f67/examples/builder/Program.cs) сохраняет эти [redacted]. Упрощённая начальная форма:
+[Связанное состояние исходного кода](https://github.com/AntonC9018/uniCourse_csharp/blob/c79a3523fbee1e5fc4916628888cf269c26a0f67/examples/builder/Program.cs) сохраняет эти базовые сущности. Упрощённая начальная форма:
 
 ```csharp
 sealed class Citizen

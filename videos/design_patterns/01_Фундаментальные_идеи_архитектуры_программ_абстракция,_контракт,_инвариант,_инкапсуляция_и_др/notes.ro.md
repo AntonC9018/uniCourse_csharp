@@ -3,7 +3,7 @@
 
 # Scop și vocabular
 
-[00:00:00](https://www.youtube.com/watch?v=mj771Sd298c&t=0s) Învățați să citiți și să proiectați o funcție pornind de la ce trebuie să știe apelantul, ce promite funcția și ce ascunde. Laboratoarele avansate presupun [redacted] competențe și familiarizare anterioară cu idei arhitecturale precum abstracția, cuplarea, invarianții și interfețele. Această lecție aplică aceste idei printr-o verificare de interval, eliminarea duplicatelor și validarea unui senzor; nu este o introducere nouă în programarea C#.
+[00:00:00](https://www.youtube.com/watch?v=mj771Sd298c&t=0s) Învățați să citiți și să proiectați o funcție pornind de la ce trebuie să știe apelantul, ce promite funcția și ce ascunde. Laboratoarele avansate presupun competențe de bază și familiarizare anterioară cu idei arhitecturale precum abstracția, cuplarea, invarianții și interfețele. Această lecție aplică aceste idei printr-o verificare de interval, eliminarea duplicatelor și validarea unui senzor; nu este o introducere nouă în programarea C#.
 
 Vocabularul folosit mai jos este:
 
@@ -192,7 +192,7 @@ string[] uniqueNames = RemoveDuplicates(names);
 - Se întoarce un tablou nou; datele originale rămân neschimbate.
 - Numele păstrate își păstrează ordinea primei apariții.
 
-[00:08:49](https://www.youtube.com/watch?v=mj771Sd298c&t=529s) Abstracția îl scutește pe apelant de la implementarea detectării duplicatelor, a săririi intrărilor repetate și a construirii rezultatului. [00:09:03](https://www.youtube.com/watch?v=mj771Sd298c&t=543s) Acesta este un **nivel de abstracție** mai ridicat: un singur nume descrie rezultatul cerut, iar pașii de nivel mai jos îl realizează. [00:09:13](https://www.youtube.com/watch?v=mj771Sd298c&t=553s) Un nume clar de metodă spune apelantului ce contează, ascunzând mecanismul. [00:09:27](https://www.youtube.com/watch?v=mj771Sd298c&t=567s) În exemplu, filtrarea nu este o singură instrucțiune primitivă; implementarea trebuie să o construiască din mai multe [redacted].
+[00:08:49](https://www.youtube.com/watch?v=mj771Sd298c&t=529s) Abstracția îl scutește pe apelant de la implementarea detectării duplicatelor, a săririi intrărilor repetate și a construirii rezultatului. [00:09:03](https://www.youtube.com/watch?v=mj771Sd298c&t=543s) Acesta este un **nivel de abstracție** mai ridicat: un singur nume descrie rezultatul cerut, iar pașii de nivel mai jos îl realizează. [00:09:13](https://www.youtube.com/watch?v=mj771Sd298c&t=553s) Un nume clar de metodă spune apelantului ce contează, ascunzând mecanismul. [00:09:27](https://www.youtube.com/watch?v=mj771Sd298c&t=567s) În exemplu, filtrarea nu este o singură instrucțiune primitivă; implementarea trebuie să o construiască din mai multe operații de bază.
 
 ## Implementați eliminarea duplicatelor
 

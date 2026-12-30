@@ -40,7 +40,7 @@ Exemplele de cod de mai jos sunt mostre didactice scurtate, nu un singur program
 
 [00:00:16](https://www.youtube.com/watch?v=lIKqnGtzQrA&t=16s) Un **model de domeniu** înregistrează lucrurile despre care programul vorbește. Declară un Citizen pentru un locuitor și un Home pentru o locuință înainte de a proiecta utilajul de construire. La [00:00:31](https://www.youtube.com/watch?v=lIKqnGtzQrA&t=31s), un locuitor fără adăpost motivează permiterea ca referința la casă să poată lipsi. La [00:00:39](https://www.youtube.com/watch?v=lIKqnGtzQrA&t=39s), adresa unei case este doar un șir; un tip structurat pentru adresă ar distrage atenția de la builder. Numele și vârsta sunt date obișnuite ale locuitorului ([00:00:46](https://www.youtube.com/watch?v=lIKqnGtzQrA&t=46s)).
 
-[Stare de sursă asociată](https://github.com/AntonC9018/uniCourse_csharp/blob/c79a3523fbee1e5fc4916628888cf269c26a0f67/examples/builder/Program.cs) păstrează acestea [redactat]. Formă inițială simplificată:
+[Stare de sursă asociată](https://github.com/AntonC9018/uniCourse_csharp/blob/c79a3523fbee1e5fc4916628888cf269c26a0f67/examples/builder/Program.cs) păstrează aceste entități de bază. Formă inițială simplificată:
 
 ```csharp
 sealed class Citizen

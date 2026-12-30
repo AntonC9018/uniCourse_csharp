@@ -28,7 +28,7 @@ Lecția introduce aceste noțiuni în ordinea în care devin utile:
 - **Test de integrare, serializare, parsare, JSON și HTML:** un test de integrare exercită mai multe componente împreună; serializarea transformă datele într-o reprezentare stocată, parsarea citește acea reprezentare, JSON este un format de date structurat, iar HTML descrie documente web.
 - **Snapshot, aprobare și diferență:** un snapshot este o ieșire salvată folosită ca referință; aprobarea acceptă o referință revizuită; o diferență afișează nepotrivirile dintre ieșirea stocată și cea nou produsă.
 
-Pentru practică anterioară cu compilarea și cu un [redacted], vezi [laboratorul de proiect](../../../labs/1_basic/02_project.md) din depozit. Este un document de laborator separat, nu o dovadă despre instalarea sau codul intermediar al acestei lecții.
+Pentru practică anterioară cu compilarea și cu un executabil de bază, vezi [laboratorul de proiect](../../../labs/1_basic/02_project.md) din depozit. Este un document de laborator separat, nu o dovadă despre instalarea sau codul intermediar al acestei lecții.
 
 Ordinea construirii este deliberată: creăm și conectăm proiectele, stabilim o funcție de referință, scriem verificări fără o bibliotecă de testare, rescriem funcția verificând rezultatele, apoi mutăm aceleași cazuri în xUnit. Testele de integrare și cele snapshot sunt demonstrate ulterior într-o altă aplicație. Importurile de fișiere de compilare personalizate, validarea configurației de producție, o reprezentare reală a unui interval infinit și optimizarea alocărilor rămân în afara exemplului implementat.
 
