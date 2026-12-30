@@ -192,8 +192,12 @@ Hello world!
 Animation: follow each statement through printing and completion before the next begins.
 The playback pace illustrates execution order, not CPU time.
 
-<!-- <course-animation id="sequential-execution" source="internal/scenes/sequential_execution.py"> -->
-https://github.com/user-attachments/assets/00e9a0f0-849e-4743-b387-58f17c370a10
+<!-- <course-animation id="sequential-execution" source="internal/scenes/sequential_execution.html"> -->
+<!-- <visualization src="sequential_execution.html" title="Sequential Execution"> -->
+
+[▶ Sequential Execution (interactive visualization on the course site)](https://csharp.curmanschii.top/video-scenes/videos/csharp/jlwy-id6nxu/sequential_execution.html)
+
+<!-- </visualization> -->
 <!-- </course-animation> -->
 
 <details>
@@ -222,8 +226,12 @@ The order stays the same; the added pauses expose the time spent waiting. Later 
 
 Animation: watch each 0–1000 ms timer while the console stays unchanged, then follow the next print.
 
-<!-- <course-animation id="sleep-delay" source="internal/scenes/sleep_delay.py"> -->
-https://github.com/user-attachments/assets/c4b216dd-efb7-46e1-9c47-0573aa9b062f
+<!-- <course-animation id="sleep-delay" source="internal/scenes/sleep_delay.html"> -->
+<!-- <visualization src="sleep_delay.html" title="Sleep Delay"> -->
+
+[▶ Sleep Delay (interactive visualization on the course site)](https://csharp.curmanschii.top/video-scenes/videos/csharp/jlwy-id6nxu/sleep_delay.html)
+
+<!-- </visualization> -->
 <!-- </course-animation> -->
 
 ## Defining a named sequence
@@ -291,8 +299,12 @@ Returning “to the call” describes resuming its continuation. It does not mea
 
 Animation: follow `Example()` into its body, then back to the waiting outside `Anton` print.
 
-<!-- <course-animation id="function-call-return" source="internal/scenes/function_call_return.py"> -->
-https://github.com/user-attachments/assets/8453bc1b-17c1-4413-a210-1609cc99ebec
+<!-- <course-animation id="function-call-return" source="internal/scenes/function_call_return.html"> -->
+<!-- <visualization src="function_call_return.html" title="Function Call Return"> -->
+
+[▶ Function Call Return (interactive visualization on the course site)](https://csharp.curmanschii.top/video-scenes/videos/csharp/jlwy-id6nxu/function_call_return.html)
+
+<!-- </visualization> -->
 <!-- </course-animation> -->
 
 ## Running the same body again

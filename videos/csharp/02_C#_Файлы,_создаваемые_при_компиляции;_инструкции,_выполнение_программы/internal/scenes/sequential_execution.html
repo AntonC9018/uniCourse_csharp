@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sequential execution</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: transparent;
+      --surface: #ffffff;
+      --surface-console: #f8fafc;
+      --header-bg: #f1f5f9;
+      --border: #d5dfeb;
+      --divider: #e2e8f0;
+      --ink: #1e293b;
+      --muted: #64748b;
+      --syn-type: #0369a1;
+      --syn-method: #6d28d9;
+      --syn-string: #b45309;
+      --syn-number: #0f766e;
+      --syn-punct: #475569;
+      --active-stroke: #d97706;
+      --active-fill: rgba(245, 158, 11, 0.12);
+      --active-arg-fill: rgba(245, 158, 11, 0.22);
+      --pill-bg: #fef3c7;
+      --pill-stroke: #d97706;
+      --pill-ink: #92400e;
+      --done-ink: #15803d;
+      --done-fill: rgba(22, 163, 74, 0.06);
+      --console-new: rgba(245, 158, 11, 0.16);
+      --hover-fill: rgba(15, 23, 42, 0.04);
+      --ctrl-bg: #f8fafc;
+      --ctrl-border: #d5dfeb;
+      --ctrl-hover: #e2e8f0;
+      --ctrl-ink: #334155;
+      --track-fill: #d97706;
+      --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, "Cascadia Code", "Fira Code", Consolas, "DejaVu Sans Mono", monospace;
+    }
+
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --surface: #161c28;
+      --surface-console: #111622;
+      --header-bg: #1d2433;
+      --border: #2c384e;
+      --divider: #263145;
+      --ink: #e6edf7;
+      --muted: #8b9cb6;
+      --syn-type: #7dd3fc;
+      --syn-method: #c4b5fd;
+      --syn-string: #fcd34d;
+      --syn-number: #5eead4;
+      --syn-punct: #94a3b8;
+      --active-stroke: #f59e0b;
+      --active-fill: rgba(245, 158, 11, 0.14);
+      --active-arg-fill: rgba(245, 158, 11, 0.25);
+      --pill-bg: #2c2110;
+      --pill-stroke: #f59e0b;
+      --pill-ink: #fde68a;
+      --done-ink: #4ade80;
+      --done-fill: rgba(74, 222, 128, 0.07);
+      --console-new: rgba(245, 158, 11, 0.2);
+      --hover-fill: rgba(255, 255, 255, 0.04);
+      --ctrl-bg: #161c28;
+      --ctrl-border: #2c384e;
+      --ctrl-hover: #242e42;
+      --ctrl-ink: #cbd5e1;
+      --track-fill: #f59e0b;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      overflow-x: hidden;
+    }
+
+    .scene-root {
+      width: 100%;
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 4px 2px 6px;
+    }
+
+    .stage {
+      width: 100%;
+      display: block;
+    }
+
+    svg.diagram {
+      display: block;
+      width: 100%;
+      height: auto;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .panel-box {
+      fill: var(--surface);
+      stroke: var(--border);
+      stroke-width: 1.4;
+    }
+
+    .panel-console {
+      fill: var(--surface-console);
+      stroke: var(--border);
+      stroke-width: 1.4;
+    }
+
+    .panel-header {
+      fill: var(--header-bg);
+    }
+
+    .panel-divider {
+      stroke: var(--divider);
+      stroke-width: 1.2;
+    }
+
+    .header-label {
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      fill: var(--muted);
+    }
+
+    .header-label.mono {
+      font-family: var(--font-mono);
+      letter-spacing: 0;
+      fill: var(--ink);
+    }
+
+    .line-num {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      fill: var(--muted);
+      text-anchor: end;
+    }
+
+    .code-line {
+      font-family: var(--font-mono);
+      font-size: 15.5px;
+      fill: var(--ink);
+    }
+
+    .syn-type { fill: var(--syn-type); }
+    .syn-method { fill: var(--syn-method); }
+    .syn-string { fill: var(--syn-string); }
+    .syn-number { fill: var(--syn-number); }
+    .syn-punct { fill: var(--syn-punct); }
+
+    .stmt-hit {
+      fill: transparent;
+      cursor: pointer;
+    }
+
+    .stmt-hit:hover {
+      fill: var(--hover-fill);
+    }
+
+    .stmt-done-bg {
+      fill: var(--done-fill);
+    }
+
+    .active-box {
+      fill: var(--active-fill);
+      stroke: var(--active-stroke);
+      stroke-width: 2;
+    }
+
+    .active-arrow {
+      fill: var(--active-stroke);
+    }
+
+    .arg-highlight {
+      fill: var(--active-arg-fill);
+      stroke: var(--active-stroke);
+      stroke-width: 1.2;
+    }
+
+    .check-mark {
+      font-family: var(--font-sans);
+      font-size: 16px;
+      font-weight: 700;
+      fill: var(--done-ink);
+      text-anchor: middle;
+    }
+
+    .console-line {
+      font-family: var(--font-mono);
+      font-size: 15.5px;
+      fill: var(--ink);
+    }
+
+    .console-empty {
+      font-family: var(--font-mono);
+      font-size: 15px;
+      fill: var(--muted);
+    }
+
+    .console-flash {
+      fill: var(--console-new);
+    }
+
+    .transfer-arc {
+      fill: none;
+      stroke: var(--active-stroke);
+      stroke-width: 1.8;
+      stroke-dasharray: 5 4;
+      stroke-linecap: round;
+    }
+
+    .transfer-pill-rect {
+      fill: var(--pill-bg);
+      stroke: var(--pill-stroke);
+      stroke-width: 1.8;
+    }
+
+    .transfer-pill-text {
+      font-family: var(--font-mono);
+      font-size: 14.5px;
+      font-weight: 600;
+      fill: var(--pill-ink);
+      text-anchor: middle;
+    }
+
+    .controls {
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 10px;
+      border-radius: 10px;
+      background: var(--ctrl-bg);
+      border: 1px solid var(--ctrl-border);
+    }
+
+    .ctrl-btn {
+      appearance: none;
+      border: 1px solid var(--ctrl-border);
+      background: var(--surface);
+      color: var(--ctrl-ink);
+      border-radius: 7px;
+      width: 32px;
+      height: 30px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+      flex: 0 0 auto;
+      transition: background-color 0.12s ease, border-color 0.12s ease;
+    }
+
+    .ctrl-btn:hover {
+      background: var(--ctrl-hover);
+      border-color: var(--active-stroke);
+    }
+
+    .ctrl-btn:focus-visible {
+      outline: 2px solid var(--active-stroke);
+      outline-offset: 1px;
+    }
+
+    .ctrl-btn svg {
+      width: 15px;
+      height: 15px;
+      fill: currentColor;
+    }
+
+    .scrubber-wrap {
+      flex: 1 1 auto;
+      min-width: 100px;
+      display: flex;
+      align-items: center;
+      position: relative;
+      height: 24px;
+    }
+
+    .scrubber {
+      width: 100%;
+      margin: 0;
+      accent-color: var(--track-fill);
+      cursor: pointer;
+    }
+
+    @media (max-width: 480px) {
+      .controls {
+        gap: 6px;
+        padding: 6px 8px;
+      }
+      .ctrl-btn {
+        width: 30px;
+        height: 28px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="scene-root" id="sceneRoot">
+    <div class="stage">
+      <svg class="diagram" id="diagram" viewBox="0 0 740 272" role="img" aria-label="Sequential execution of four Console.WriteLine statements">
+        <defs>
+          <clipPath id="clip-code-panel">
+            <rect x="12" y="10" width="448" height="252" rx="10" />
+          </clipPath>
+          <clipPath id="clip-console-panel">
+            <rect x="502" y="10" width="226" height="252" rx="10" />
+          </clipPath>
+        </defs>
+
+        <!-- Program.cs panel -->
+        <g>
+          <rect class="panel-box" x="12" y="10" width="448" height="252" rx="10" />
+          <rect class="panel-header" x="12" y="10" width="448" height="36" clip-path="url(#clip-code-panel)" />
+          <line class="panel-divider" x1="12" y1="46" x2="460" y2="46" />
+          <text class="header-label mono" x="28" y="33">Program.cs</text>
+        </g>
+
+        <!-- Console panel -->
+        <g>
+          <rect class="panel-console" x="502" y="10" width="226" height="252" rx="10" />
+          <rect class="panel-header" x="502" y="10" width="226" height="36" clip-path="url(#clip-console-panel)" />
+          <line class="panel-divider" x1="502" y1="46" x2="728" y2="46" />
+          <text class="header-label" x="518" y="33">Console</text>
+        </g>
+
+        <!-- Background layer for statement states -->
+        <g id="stmtBackgrounds"></g>
+
+        <!-- Active statement highlight (only one at a time) -->
+        <g id="activeLayer" style="opacity:0">
+          <rect id="activeBox" class="active-box" x="22" y="64" width="428" height="38" rx="6" />
+          <polygon id="activeArrow" class="active-arrow" points="48,77 58,83 48,89" />
+          <rect id="argHighlight" class="arg-highlight" x="230" y="71" width="110" height="24" rx="4" style="opacity:0" />
+        </g>
+
+        <!-- Stationary C# statements -->
+        <g id="codeRows"></g>
+
+        <!-- Completion checkmarks -->
+        <g id="checkLayer"></g>
+
+        <!-- Console output lines -->
+        <g id="consoleLayer">
+          <text id="consoleEmpty" class="console-empty" x="520" y="88" style="opacity:0.65">&gt;_</text>
+          <g id="consoleFlashes"></g>
+          <g id="consoleLines"></g>
+        </g>
+
+        <!-- Transfer arc + travelling value pill -->
+        <g id="transferLayer" style="opacity:0">
+          <path id="transferArc" class="transfer-arc" d="M 0 0" />
+          <g id="transferPill">
+            <rect id="transferPillRect" class="transfer-pill-rect" x="-40" y="-14" width="80" height="28" rx="14" />
+            <text id="transferPillText" class="transfer-pill-text" x="0" y="5"></text>
+          </g>
+        </g>
+      </svg>
+    </div>
+
+    <div class="controls" aria-label="Playback controls">
+      <button class="ctrl-btn" id="btnPlay" type="button" aria-label="Pause" title="Play / Pause">
+        <svg id="iconPause" viewBox="0 0 16 16"><rect x="3" y="2.5" width="3.5" height="11" rx="1"/><rect x="9.5" y="2.5" width="3.5" height="11" rx="1"/></svg>
+        <svg id="iconPlay" viewBox="0 0 16 16" style="display:none"><polygon points="4,2.5 13.5,8 4,13.5"/></svg>
+      </button>
+      <button class="ctrl-btn" id="btnPrev" type="button" aria-label="Previous step" title="Previous step">
+        <svg viewBox="0 0 16 16"><rect x="3" y="3" width="2" height="10" rx="0.8"/><polygon points="12.5,3 6,8 12.5,13"/></svg>
+      </button>
+      <div class="scrubber-wrap">
+        <input class="scrubber" id="scrubber" type="range" min="0" max="8000" step="10" value="0" aria-label="Timeline">
+      </div>
+      <button class="ctrl-btn" id="btnNext" type="button" aria-label="Next step" title="Next step">
+        <svg viewBox="0 0 16 16"><polygon points="3.5,3 10,8 3.5,13"/><rect x="11" y="3" width="2" height="10" rx="0.8"/></svg>
+      </button>
+      <button class="ctrl-btn" id="btnReset" type="button" aria-label="Reset" title="Reset">
+        <svg viewBox="0 0 16 16"><path d="M8 2.5a5.5 5.5 0 1 1-4.9 3H1.5l2.4-2.8L6.3 5.5H4.7A3.8 3.8 0 1 0 8 4.2V2.5z"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const SVG_NS = "http://www.w3.org/2000/svg";
+      const root = document.getElementById("sceneRoot");
+      const activeLayer = document.getElementById("activeLayer");
+      const activeBox = document.getElementById("activeBox");
+      const activeArrow = document.getElementById("activeArrow");
+      const argHighlight = document.getElementById("argHighlight");
+      const stmtBackgrounds = document.getElementById("stmtBackgrounds");
+      const codeRows = document.getElementById("codeRows");
+      const checkLayer = document.getElementById("checkLayer");
+      const consoleEmpty = document.getElementById("consoleEmpty");
+      const consoleFlashes = document.getElementById("consoleFlashes");
+      const consoleLines = document.getElementById("consoleLines");
+      const transferLayer = document.getElementById("transferLayer");
+      const transferArc = document.getElementById("transferArc");
+      const transferPill = document.getElementById("transferPill");
+      const transferPillRect = document.getElementById("transferPillRect");
+      const transferPillText = document.getElementById("transferPillText");
+
+      const btnPlay = document.getElementById("btnPlay");
+      const iconPause = document.getElementById("iconPause");
+      const iconPlay = document.getElementById("iconPlay");
+      const btnPrev = document.getElementById("btnPrev");
+      const btnNext = document.getElementById("btnNext");
+      const btnReset = document.getElementById("btnReset");
+      const scrubber = document.getElementById("scrubber");
+
+      const PREFIX_LEN = "Console.WriteLine(".length; // 18
+
+      const STATEMENTS = [
+        {
+          argText: '"Hello world!"',
+          argClass: "syn-string",
+          output: "Hello world!",
+          argX: 235,
+          argWidth: 134,
+          pillWidth: 122
+        },
+        {
+          argText: "1",
+          argClass: "syn-number",
+          output: "1",
+          argX: 235,
+          argWidth: 18,
+          pillWidth: 36
+        },
+        {
+          argText: "2",
+          argClass: "syn-number",
+          output: "2",
+          argX: 235,
+          argWidth: 18,
+          pillWidth: 36
+        },
+        {
+          argText: "3",
+          argClass: "syn-number",
+          output: "3",
+          argX: 235,
+          argWidth: 18,
+          pillWidth: 36
+        }
+      ];
+
+      const ROW_Y = [83, 132, 181, 230];
+      const READY_MS = 500;
+      const STEP_MS = 1600;
+      const ACTIVE_MS = 350;
+      const TRAVEL_MS = 750;
+      const COMPLETE_HOLD_MS = 1100;
+      const TOTAL_MS = READY_MS + STATEMENTS.length * STEP_MS + COMPLETE_HOLD_MS; // 8000ms
+
+      // Discrete teaching stops for Next / Prev navigation
+      const STOPS = [
+        0,
+        READY_MS + 150,
+        READY_MS + ACTIVE_MS + TRAVEL_MS + 250,
+        READY_MS + STEP_MS + 150,
+        READY_MS + STEP_MS + ACTIVE_MS + TRAVEL_MS + 250,
+        READY_MS + 2 * STEP_MS + 150,
+        READY_MS + 2 * STEP_MS + ACTIVE_MS + TRAVEL_MS + 250,
+        READY_MS + 3 * STEP_MS + 150,
+        READY_MS + 3 * STEP_MS + ACTIVE_MS + TRAVEL_MS + 250,
+        TOTAL_MS - 300
+      ];
+
+      function el(tag, attrs, parent) {
+        const node = document.createElementNS(SVG_NS, tag);
+        if (attrs) {
+          for (const key in attrs) {
+            node.setAttribute(key, String(attrs[key]));
+          }
+        }
+        if (parent) parent.appendChild(node);
+        return node;
+      }
+
+      const doneBgNodes = [];
+      const checkNodes = [];
+      const codeTextNodes = [];
+      const consoleLineNodes = [];
+      const consoleFlashNodes = [];
+
+      // Build stationary statement rows and console rows
+      STATEMENTS.forEach(function (stmt, i) {
+        const cy = ROW_Y[i];
+        const baselineY = cy + 5;
+
+        // Completed row background tint
+        const doneBg = el("rect", {
+          class: "stmt-done-bg",
+          x: 22,
+          y: cy - 19,
+          width: 428,
+          height: 38,
+          rx: 6
+        }, stmtBackgrounds);
+        doneBg.style.opacity = "0";
+        doneBgNodes.push(doneBg);
+
+        // Row group
+        const rowG = el("g", {}, codeRows);
+        el("text", { class: "line-num", x: 40, y: baselineY }, rowG).textContent = String(i + 1);
+
+        const codeText = el("text", { class: "code-line", x: 66, y: baselineY }, rowG);
+        const parts = [
+          { text: "Console", cls: "syn-type" },
+          { text: ".", cls: "syn-punct" },
+          { text: "WriteLine", cls: "syn-method" },
+          { text: "(", cls: "syn-punct" },
+          { text: stmt.argText, cls: stmt.argClass },
+          { text: ");", cls: "syn-punct" }
+        ];
+        parts.forEach(function (p) {
+          const tspan = el("tspan", { class: p.cls }, codeText);
+          tspan.textContent = p.text;
+        });
+        codeTextNodes.push(codeText);
+
+        // Interactive click target on each statement
+        const hit = el("rect", {
+          class: "stmt-hit",
+          x: 22,
+          y: cy - 19,
+          width: 428,
+          height: 38,
+          rx: 6
+        }, rowG);
+        hit.addEventListener("click", function () {
+          setPlaying(false);
+          currentMs = READY_MS + i * STEP_MS + 150;
+          render(currentMs);
+        });
+
+        // Checkmark on right edge of statement
+        const check = el("text", {
+          class: "check-mark",
+          x: 434,
+          y: cy + 6
+        }, checkLayer);
+        check.style.opacity = "0";
+        check.textContent = "\u2713";
+        checkNodes.push(check);
+
+        // Console flash highlight + line
+        const flash = el("rect", {
+          class: "console-flash",
+          x: 512,
+          y: cy - 17,
+          width: 206,
+          height: 34,
+          rx: 5
+        }, consoleFlashes);
+        flash.style.opacity = "0";
+        consoleFlashNodes.push(flash);
+
+        const outText = el("text", {
+          class: "console-line",
+          x: 520,
+          y: baselineY
+        }, consoleLines);
+        outText.style.opacity = "0";
+        outText.textContent = stmt.output;
+        consoleLineNodes.push(outText);
+      });
+
+      function measureArgBoxes() {
+        STATEMENTS.forEach(function (stmt, i) {
+          try {
+            const textEl = codeTextNodes[i];
+            const startPos = textEl.getStartPositionOfChar(PREFIX_LEN);
+            const endPos = textEl.getEndPositionOfChar(PREFIX_LEN + stmt.argText.length - 1);
+            const w = endPos.x - startPos.x;
+            if (w > 4) {
+              const pad = 4;
+              stmt.argX = startPos.x - pad;
+              stmt.argWidth = w + pad * 2;
+            }
+          } catch (_) {}
+        });
+      }
+
+      function clamp(v, lo, hi) {
+        return Math.max(lo, Math.min(hi, v));
+      }
+
+      function easeInOutCubic(t) {
+        return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      }
+
+      function quadBezier(p0, p1, p2, t) {
+        const u = 1 - t;
+        return {
+          x: u * u * p0.x + 2 * u * t * p1.x + t * t * p2.x,
+          y: u * u * p0.y + 2 * u * t * p1.y + t * t * p2.y
+        };
+      }
+
+      function render(ms) {
+        const t = clamp(ms, 0, TOTAL_MS);
+        scrubber.value = String(Math.round(t));
+
+        activeLayer.style.opacity = "0";
+        argHighlight.style.opacity = "0";
+        transferLayer.style.opacity = "0";
+
+        let activeIndex = -1;
+        let phase = "ready";
+        let localMs = 0;
+
+        if (t < READY_MS) {
+          phase = "ready";
+        } else if (t < READY_MS + STATEMENTS.length * STEP_MS) {
+          const elapsed = t - READY_MS;
+          activeIndex = Math.floor(elapsed / STEP_MS);
+          localMs = elapsed - activeIndex * STEP_MS;
+          if (localMs < ACTIVE_MS) {
+            phase = "active";
+          } else if (localMs < ACTIVE_MS + TRAVEL_MS) {
+            phase = "travel";
+          } else {
+            phase = "complete";
+          }
+        } else {
+          phase = "done";
+        }
+
+        let anyConsoleLine = false;
+
+        for (let i = 0; i < STATEMENTS.length; i++) {
+          const isPast = (phase === "done") || (activeIndex > i);
+          const isCurrent = (activeIndex === i);
+
+          let completedOpacity = 0;
+          let outputOpacity = 0;
+          let flashOpacity = 0;
+
+          if (isPast) {
+            completedOpacity = 1;
+            outputOpacity = 1;
+          } else if (isCurrent) {
+            if (phase === "travel") {
+              const travelP = clamp((localMs - ACTIVE_MS) / TRAVEL_MS, 0, 1);
+              if (travelP > 0.9) {
+                outputOpacity = clamp((travelP - 0.9) / 0.1, 0, 1);
+                flashOpacity = outputOpacity * 0.9;
+              }
+            } else if (phase === "complete") {
+              const compP = clamp((localMs - ACTIVE_MS - TRAVEL_MS) / (STEP_MS - ACTIVE_MS - TRAVEL_MS), 0, 1);
+              outputOpacity = 1;
+              completedOpacity = clamp(compP / 0.4, 0, 1);
+              flashOpacity = clamp(1 - compP / 0.65, 0, 1) * 0.85;
+            }
+          }
+
+          if (outputOpacity > 0.01) anyConsoleLine = true;
+
+          doneBgNodes[i].style.opacity = completedOpacity.toFixed(3);
+          checkNodes[i].style.opacity = completedOpacity.toFixed(3);
+          consoleLineNodes[i].style.opacity = outputOpacity.toFixed(3);
+          consoleFlashNodes[i].style.opacity = flashOpacity.toFixed(3);
+        }
+
+        consoleEmpty.style.opacity = anyConsoleLine ? "0" : "0.65";
+
+        // Active indicator and value transfer
+        if (activeIndex >= 0) {
+          const stmt = STATEMENTS[activeIndex];
+          const cy = ROW_Y[activeIndex];
+          let activeOpacity = 1;
+
+          if (phase === "active") {
+            activeOpacity = clamp(localMs / 160, 0, 1);
+          } else if (phase === "complete") {
+            const compP = clamp((localMs - ACTIVE_MS - TRAVEL_MS) / (STEP_MS - ACTIVE_MS - TRAVEL_MS), 0, 1);
+            activeOpacity = clamp(1 - compP / 0.35, 0, 1);
+          }
+
+          activeBox.setAttribute("y", String(cy - 19));
+          activeArrow.setAttribute("points", "48," + (cy - 6) + " 58," + cy + " 48," + (cy + 6));
+          activeLayer.style.opacity = activeOpacity.toFixed(3);
+
+          if (phase === "travel") {
+            const rawP = clamp((localMs - ACTIVE_MS) / TRAVEL_MS, 0, 1);
+            const eased = easeInOutCubic(rawP);
+
+            // Highlight source argument inside stationary statement
+            argHighlight.setAttribute("x", stmt.argX.toFixed(1));
+            argHighlight.setAttribute("y", String(cy - 12));
+            argHighlight.setAttribute("width", stmt.argWidth.toFixed(1));
+            argHighlight.style.opacity = (1 - rawP * 0.35).toFixed(3);
+
+            const argCenterX = stmt.argX + stmt.argWidth / 2;
+            const start = { x: argCenterX, y: cy - 12 };
+            const targetX = 520 + Math.min(stmt.pillWidth / 2 - 4, 56);
+            const end = { x: targetX, y: cy };
+            const ctrl = { x: (start.x + end.x) / 2, y: cy - 42 };
+
+            const pos = quadBezier(start, ctrl, end, eased);
+
+            transferArc.setAttribute(
+              "d",
+              "M " + start.x.toFixed(1) + " " + start.y.toFixed(1) +
+              " Q " + ctrl.x.toFixed(1) + " " + ctrl.y.toFixed(1) +
+              " " + end.x.toFixed(1) + " " + end.y.toFixed(1)
+            );
+            const arcOpacity = rawP < 0.15 ? rawP / 0.15 : (rawP > 0.85 ? (1 - rawP) / 0.15 : 1);
+            transferArc.style.opacity = (arcOpacity * 0.75).toFixed(3);
+
+            transferPillRect.setAttribute("x", String(-stmt.pillWidth / 2));
+            transferPillRect.setAttribute("width", String(stmt.pillWidth));
+            transferPillText.textContent = stmt.output;
+            transferPill.setAttribute("transform", "translate(" + pos.x.toFixed(1) + "," + pos.y.toFixed(1) + ")");
+
+            const pillOpacity = rawP < 0.12 ? rawP / 0.12 : (rawP > 0.88 ? (1 - rawP) / 0.12 : 1);
+            transferPill.style.opacity = pillOpacity.toFixed(3);
+            transferLayer.style.opacity = "1";
+          }
+        }
+      }
+
+      let playing = true;
+      let currentMs = 0;
+      let lastFrameTime = null;
+
+      function setPlaying(next) {
+        playing = next;
+        iconPause.style.display = playing ? "" : "none";
+        iconPlay.style.display = playing ? "none" : "";
+        btnPlay.setAttribute("aria-label", playing ? "Pause" : "Play");
+        if (playing) {
+          lastFrameTime = null;
+        }
+      }
+
+      function tick(now) {
+        if (playing) {
+          if (lastFrameTime !== null) {
+            const dt = Math.min(now - lastFrameTime, 100);
+            currentMs = (currentMs + dt) % TOTAL_MS;
+            render(currentMs);
+          }
+          lastFrameTime = now;
+        }
+        requestAnimationFrame(tick);
+      }
+
+      btnPlay.addEventListener("click", function () {
+        if (!playing && currentMs >= TOTAL_MS - 50) {
+          currentMs = 0;
+        }
+        setPlaying(!playing);
+      });
+
+      btnReset.addEventListener("click", function () {
+        setPlaying(false);
+        currentMs = 0;
+        render(currentMs);
+      });
+
+      btnPrev.addEventListener("click", function () {
+        setPlaying(false);
+        let prev = 0;
+        for (let i = 0; i < STOPS.length; i++) {
+          if (STOPS[i] < currentMs - 40) prev = STOPS[i];
+        }
+        currentMs = prev;
+        render(currentMs);
+      });
+
+      btnNext.addEventListener("click", function () {
+        setPlaying(false);
+        let next = STOPS[STOPS.length - 1];
+        for (let i = 0; i < STOPS.length; i++) {
+          if (STOPS[i] > currentMs + 40) {
+            next = STOPS[i];
+            break;
+          }
+        }
+        currentMs = next;
+        render(currentMs);
+      });
+
+      scrubber.addEventListener("input", function () {
+        setPlaying(false);
+        currentMs = Number(scrubber.value) || 0;
+        render(currentMs);
+      });
+
+      document.addEventListener("keydown", function (e) {
+        if (e.target === scrubber) return;
+        if (e.code === "Space") {
+          e.preventDefault();
+          btnPlay.click();
+        } else if (e.code === "ArrowRight") {
+          e.preventDefault();
+          btnNext.click();
+        } else if (e.code === "ArrowLeft") {
+          e.preventDefault();
+          btnPrev.click();
+        } else if (e.key === "r" || e.key === "R" || e.code === "Home") {
+          e.preventDefault();
+          btnReset.click();
+        }
+      });
+
+      // Starlight light/dark theme sync & iframe resize protocol
+      function applyTheme(theme) {
+        if (theme === "dark" || theme === "light") {
+          document.documentElement.dataset.theme = theme;
+        }
+      }
+
+      function detectInitialTheme() {
+        try {
+          const saved = window.localStorage.getItem("starlight-theme");
+          if (saved === "dark" || saved === "light") {
+            applyTheme(saved);
+            return;
+          }
+        } catch (_) {}
+        if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+          applyTheme("dark");
+        } else {
+          applyTheme("light");
+        }
+      }
+
+      let lastSentHeight = 0;
+      function notifyResize() {
+        const h = Math.ceil(root.getBoundingClientRect().height);
+        if (h > 0 && h !== lastSentHeight) {
+          lastSentHeight = h;
+          if (window.parent && window.parent !== window) {
+            window.parent.postMessage({ type: "course-visualization:resize", height: h }, "*");
+          }
+        }
+      }
+
+      window.addEventListener("message", function (event) {
+        const data = event && event.data;
+        if (!data || typeof data !== "object") return;
+        if (data.type === "course-visualization:theme" || data.type === "course-visualization:visible") {
+          if (data.theme) applyTheme(data.theme);
+          notifyResize();
+        }
+      });
+
+      detectInitialTheme();
+      measureArgBoxes();
+      render(0);
+      requestAnimationFrame(tick);
+
+      if (typeof ResizeObserver !== "undefined") {
+        const ro = new ResizeObserver(notifyResize);
+        ro.observe(root);
+      }
+      window.addEventListener("resize", notifyResize);
+
+      if (window.parent && window.parent !== window) {
+        window.parent.postMessage({ type: "course-visualization:ready" }, "*");
+      }
+      notifyResize();
+    })();
+  </script>
+</body>
+</html>

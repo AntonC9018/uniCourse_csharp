@@ -1,0 +1,1195 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Function call and return</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: transparent;
+      --surface: #ffffff;
+      --surface-console: #f8fafc;
+      --header-bg: #f1f5f9;
+      --border: #d5dfeb;
+      --divider: #e2e8f0;
+      --ink: #1e293b;
+      --muted: #64748b;
+      --syn-keyword: #be185d;
+      --syn-type: #0369a1;
+      --syn-method: #6d28d9;
+      --syn-string: #b45309;
+      --syn-number: #0f766e;
+      --syn-punct: #475569;
+      --active-stroke: #d97706;
+      --active-fill: rgba(245, 158, 11, 0.12);
+      --active-arg-fill: rgba(245, 158, 11, 0.22);
+      --wait-stroke: #0284c7;
+      --wait-fill: rgba(14, 165, 233, 0.11);
+      --wait-pill-bg: #e0f2fe;
+      --wait-pill-ink: #0369a1;
+      --body-scope-fill: rgba(14, 165, 233, 0.045);
+      --body-scope-stroke: rgba(2, 132, 199, 0.35);
+      --pill-bg: #fef3c7;
+      --pill-stroke: #d97706;
+      --pill-ink: #92400e;
+      --done-ink: #15803d;
+      --done-fill: rgba(22, 163, 74, 0.06);
+      --console-new: rgba(245, 158, 11, 0.16);
+      --hover-fill: rgba(15, 23, 42, 0.04);
+      --ctrl-bg: #f8fafc;
+      --ctrl-border: #d5dfeb;
+      --ctrl-hover: #e2e8f0;
+      --ctrl-ink: #334155;
+      --track-fill: #d97706;
+      --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, "Cascadia Code", "Fira Code", Consolas, "DejaVu Sans Mono", monospace;
+    }
+
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --surface: #161c28;
+      --surface-console: #111622;
+      --header-bg: #1d2433;
+      --border: #2c384e;
+      --divider: #263145;
+      --ink: #e6edf7;
+      --muted: #8b9cb6;
+      --syn-keyword: #f472b6;
+      --syn-type: #7dd3fc;
+      --syn-method: #c4b5fd;
+      --syn-string: #fcd34d;
+      --syn-number: #5eead4;
+      --syn-punct: #94a3b8;
+      --active-stroke: #f59e0b;
+      --active-fill: rgba(245, 158, 11, 0.14);
+      --active-arg-fill: rgba(245, 158, 11, 0.25);
+      --wait-stroke: #38bdf8;
+      --wait-fill: rgba(56, 189, 248, 0.13);
+      --wait-pill-bg: #0c263a;
+      --wait-pill-ink: #7dd3fc;
+      --body-scope-fill: rgba(56, 189, 248, 0.055);
+      --body-scope-stroke: rgba(56, 189, 248, 0.35);
+      --pill-bg: #2c2110;
+      --pill-stroke: #f59e0b;
+      --pill-ink: #fde68a;
+      --done-ink: #4ade80;
+      --done-fill: rgba(74, 222, 128, 0.07);
+      --console-new: rgba(245, 158, 11, 0.2);
+      --hover-fill: rgba(255, 255, 255, 0.04);
+      --ctrl-bg: #161c28;
+      --ctrl-border: #2c384e;
+      --ctrl-hover: #242e42;
+      --ctrl-ink: #cbd5e1;
+      --track-fill: #f59e0b;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      overflow-x: hidden;
+    }
+
+    .scene-root {
+      width: 100%;
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 4px 2px 6px;
+    }
+
+    .stage {
+      width: 100%;
+      display: block;
+    }
+
+    svg.diagram {
+      display: block;
+      width: 100%;
+      height: auto;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .panel-box {
+      fill: var(--surface);
+      stroke: var(--border);
+      stroke-width: 1.4;
+    }
+
+    .panel-console {
+      fill: var(--surface-console);
+      stroke: var(--border);
+      stroke-width: 1.4;
+    }
+
+    .panel-header {
+      fill: var(--header-bg);
+    }
+
+    .panel-divider {
+      stroke: var(--divider);
+      stroke-width: 1.2;
+    }
+
+    .section-divider {
+      stroke: var(--divider);
+      stroke-width: 1.1;
+      stroke-dasharray: 4 4;
+    }
+
+    .header-label {
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      fill: var(--muted);
+    }
+
+    .header-label.mono {
+      font-family: var(--font-mono);
+      letter-spacing: 0;
+      fill: var(--ink);
+    }
+
+    .line-num {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      fill: var(--muted);
+      text-anchor: end;
+    }
+
+    .code-line {
+      font-family: var(--font-mono);
+      font-size: 14.5px;
+      fill: var(--ink);
+    }
+
+    .syn-keyword { fill: var(--syn-keyword); }
+    .syn-type { fill: var(--syn-type); }
+    .syn-method { fill: var(--syn-method); }
+    .syn-string { fill: var(--syn-string); }
+    .syn-number { fill: var(--syn-number); }
+    .syn-punct { fill: var(--syn-punct); }
+
+    .stmt-hit {
+      fill: transparent;
+      cursor: pointer;
+    }
+
+    .stmt-hit:hover {
+      fill: var(--hover-fill);
+    }
+
+    .stmt-done-bg {
+      fill: var(--done-fill);
+    }
+
+    .body-scope-box {
+      fill: var(--body-scope-fill);
+      stroke: var(--body-scope-stroke);
+      stroke-width: 1.2;
+      stroke-dasharray: 4 3;
+    }
+
+    .waiting-box {
+      fill: var(--wait-fill);
+      stroke: var(--wait-stroke);
+      stroke-width: 1.6;
+      stroke-dasharray: 5 3;
+    }
+
+    .waiting-pill-rect {
+      fill: var(--wait-pill-bg);
+      stroke: var(--wait-stroke);
+      stroke-width: 1.2;
+    }
+
+    .waiting-pill-text {
+      font-family: var(--font-sans);
+      font-size: 11.5px;
+      font-weight: 600;
+      fill: var(--wait-pill-ink);
+      text-anchor: middle;
+    }
+
+    .bookmark-diamond {
+      fill: var(--wait-pill-bg);
+      stroke: var(--wait-stroke);
+      stroke-width: 1.6;
+    }
+
+    .active-box {
+      fill: var(--active-fill);
+      stroke: var(--active-stroke);
+      stroke-width: 2;
+    }
+
+    .active-arrow {
+      fill: var(--active-stroke);
+    }
+
+    .arg-highlight {
+      fill: var(--active-arg-fill);
+      stroke: var(--active-stroke);
+      stroke-width: 1.2;
+    }
+
+    .check-mark {
+      font-family: var(--font-sans);
+      font-size: 15px;
+      font-weight: 700;
+      fill: var(--done-ink);
+      text-anchor: middle;
+    }
+
+    .flow-path {
+      fill: none;
+      stroke-width: 2.2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .flow-path.call {
+      stroke: var(--active-stroke);
+    }
+
+    .flow-path.ret {
+      stroke: var(--wait-stroke);
+    }
+
+    .flow-head.call {
+      fill: var(--active-stroke);
+    }
+
+    .flow-head.ret {
+      fill: var(--wait-stroke);
+    }
+
+    .flow-token.call {
+      fill: var(--active-stroke);
+    }
+
+    .flow-token.ret {
+      fill: var(--wait-stroke);
+    }
+
+    .console-line {
+      font-family: var(--font-mono);
+      font-size: 15px;
+      fill: var(--ink);
+    }
+
+    .console-empty {
+      font-family: var(--font-mono);
+      font-size: 15px;
+      fill: var(--muted);
+    }
+
+    .console-flash {
+      fill: var(--console-new);
+    }
+
+    .transfer-arc {
+      fill: none;
+      stroke: var(--active-stroke);
+      stroke-width: 1.8;
+      stroke-dasharray: 5 4;
+      stroke-linecap: round;
+    }
+
+    .transfer-pill-rect {
+      fill: var(--pill-bg);
+      stroke: var(--pill-stroke);
+      stroke-width: 1.8;
+    }
+
+    .transfer-pill-text {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 600;
+      fill: var(--pill-ink);
+      text-anchor: middle;
+    }
+
+    .controls {
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 10px;
+      border-radius: 10px;
+      background: var(--ctrl-bg);
+      border: 1px solid var(--ctrl-border);
+    }
+
+    .ctrl-btn {
+      appearance: none;
+      border: 1px solid var(--ctrl-border);
+      background: var(--surface);
+      color: var(--ctrl-ink);
+      border-radius: 7px;
+      width: 32px;
+      height: 30px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+      flex: 0 0 auto;
+      transition: background-color 0.12s ease, border-color 0.12s ease;
+    }
+
+    .ctrl-btn:hover {
+      background: var(--ctrl-hover);
+      border-color: var(--active-stroke);
+    }
+
+    .ctrl-btn:focus-visible {
+      outline: 2px solid var(--active-stroke);
+      outline-offset: 1px;
+    }
+
+    .ctrl-btn svg {
+      width: 15px;
+      height: 15px;
+      fill: currentColor;
+    }
+
+    .scrubber-wrap {
+      flex: 1 1 auto;
+      min-width: 100px;
+      display: flex;
+      align-items: center;
+      position: relative;
+      height: 24px;
+    }
+
+    .scrubber {
+      width: 100%;
+      margin: 0;
+      accent-color: var(--track-fill);
+      cursor: pointer;
+    }
+
+    @media (max-width: 480px) {
+      .controls {
+        gap: 6px;
+        padding: 6px 8px;
+      }
+      .ctrl-btn {
+        width: 30px;
+        height: 28px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="scene-root" id="sceneRoot">
+    <div class="stage">
+      <svg class="diagram" id="diagram" viewBox="0 0 760 434" role="img" aria-label="Entering Example() and returning to the caller">
+        <defs>
+          <clipPath id="clip-code-panel">
+            <rect x="12" y="10" width="468" height="414" rx="10" />
+          </clipPath>
+          <clipPath id="clip-console-panel">
+            <rect x="514" y="10" width="234" height="414" rx="10" />
+          </clipPath>
+        </defs>
+
+        <!-- Program.cs panel -->
+        <g>
+          <rect class="panel-box" x="12" y="10" width="468" height="414" rx="10" />
+          <rect class="panel-header" x="12" y="10" width="468" height="34" clip-path="url(#clip-code-panel)" />
+          <line class="panel-divider" x1="12" y1="44" x2="480" y2="44" />
+          <text class="header-label mono" x="28" y="31">Program.cs</text>
+        </g>
+
+        <!-- Console panel -->
+        <g>
+          <rect class="panel-console" x="514" y="10" width="234" height="414" rx="10" />
+          <rect class="panel-header" x="514" y="10" width="234" height="34" clip-path="url(#clip-console-panel)" />
+          <line class="panel-divider" x1="514" y1="44" x2="748" y2="44" />
+          <text class="header-label" x="530" y="31">Console</text>
+        </g>
+
+        <!-- Subtle separator between startup and function definition (blank line 5) -->
+        <line class="section-divider" x1="38" y1="202" x2="466" y2="202" />
+
+        <!-- Example() body active scope highlight -->
+        <rect id="bodyScopeBox" class="body-scope-box" x="38" y="212" width="430" height="196" rx="8" style="opacity:0" />
+
+        <!-- Background layer for completed statement states -->
+        <g id="stmtBackgrounds"></g>
+
+        <!-- Waiting call state on line 3 + saved continuation bookmark on line 4 -->
+        <g id="waitingLayer" style="opacity:0">
+          <rect class="waiting-box" x="38" y="125" width="430" height="30" rx="6" />
+          <rect class="waiting-pill-rect" x="374" y="130" width="66" height="20" rx="10" />
+          <text class="waiting-pill-text" x="407" y="144">waiting</text>
+          <polygon id="bookmarkDiamond" class="bookmark-diamond" points="66.5,168 72.5,174 66.5,180 60.5,174" />
+        </g>
+
+        <!-- Active statement highlight (only one at a time) -->
+        <g id="activeLayer" style="opacity:0">
+          <rect id="activeBox" class="active-box" x="38" y="57" width="430" height="30" rx="6" />
+          <polygon id="activeArrow" class="active-arrow" points="61,67 70,72 61,77" />
+          <rect id="argHighlight" class="arg-highlight" x="230" y="61" width="110" height="22" rx="4" style="opacity:0" />
+        </g>
+
+        <!-- Stationary C# statements -->
+        <g id="codeRows"></g>
+
+        <!-- Completion checkmarks -->
+        <g id="checkLayer"></g>
+
+        <!-- Control-flow call and return jump arrows on left gutter rail -->
+        <g id="callFlowLayer" style="opacity:0">
+          <path id="callFlowPath" class="flow-path call" d="M 38 140 L 24 140 L 24 290 L 34 290" />
+          <polygon id="callFlowHead" class="flow-head call" points="32,285 41,290 32,295" />
+          <circle id="callFlowToken" class="flow-token call" cx="38" cy="140" r="4.5" />
+        </g>
+
+        <g id="returnFlowLayer" style="opacity:0">
+          <path id="returnFlowPath" class="flow-path ret" d="M 38 390 L 24 390 L 24 140 L 34 140" />
+          <polygon id="returnFlowHead" class="flow-head ret" points="32,135 41,140 32,145" />
+          <circle id="returnFlowToken" class="flow-token ret" cx="38" cy="390" r="4.5" />
+        </g>
+
+        <!-- Console output lines -->
+        <g id="consoleLayer">
+          <text id="consoleEmpty" class="console-empty" x="532" y="81" style="opacity:0.65">&gt;_</text>
+          <g id="consoleFlashes"></g>
+          <g id="consoleLines"></g>
+        </g>
+
+        <!-- Value transfer arc + travelling value pill -->
+        <g id="transferLayer" style="opacity:0">
+          <path id="transferArc" class="transfer-arc" d="M 0 0" />
+          <g id="transferPill">
+            <rect id="transferPillRect" class="transfer-pill-rect" x="-40" y="-13" width="80" height="26" rx="13" />
+            <text id="transferPillText" class="transfer-pill-text" x="0" y="5"></text>
+          </g>
+        </g>
+      </svg>
+    </div>
+
+    <div class="controls" aria-label="Playback controls">
+      <button class="ctrl-btn" id="btnPlay" type="button" aria-label="Pause" title="Play / Pause">
+        <svg id="iconPause" viewBox="0 0 16 16"><rect x="3" y="2.5" width="3.5" height="11" rx="1"/><rect x="9.5" y="2.5" width="3.5" height="11" rx="1"/></svg>
+        <svg id="iconPlay" viewBox="0 0 16 16" style="display:none"><polygon points="4,2.5 13.5,8 4,13.5"/></svg>
+      </button>
+      <button class="ctrl-btn" id="btnPrev" type="button" aria-label="Previous step" title="Previous step">
+        <svg viewBox="0 0 16 16"><rect x="3" y="3" width="2" height="10" rx="0.8"/><polygon points="12.5,3 6,8 12.5,13"/></svg>
+      </button>
+      <div class="scrubber-wrap">
+        <input class="scrubber" id="scrubber" type="range" min="0" max="9600" step="10" value="0" aria-label="Timeline">
+      </div>
+      <button class="ctrl-btn" id="btnNext" type="button" aria-label="Next step" title="Next step">
+        <svg viewBox="0 0 16 16"><polygon points="3.5,3 10,8 3.5,13"/><rect x="11" y="3" width="2" height="10" rx="0.8"/></svg>
+      </button>
+      <button class="ctrl-btn" id="btnReset" type="button" aria-label="Reset" title="Reset">
+        <svg viewBox="0 0 16 16"><path d="M8 2.5a5.5 5.5 0 1 1-4.9 3H1.5l2.4-2.8L6.3 5.5H4.7A3.8 3.8 0 1 0 8 4.2V2.5z"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const SVG_NS = "http://www.w3.org/2000/svg";
+      const root = document.getElementById("sceneRoot");
+      const bodyScopeBox = document.getElementById("bodyScopeBox");
+      const stmtBackgrounds = document.getElementById("stmtBackgrounds");
+      const waitingLayer = document.getElementById("waitingLayer");
+      const activeLayer = document.getElementById("activeLayer");
+      const activeBox = document.getElementById("activeBox");
+      const activeArrow = document.getElementById("activeArrow");
+      const argHighlight = document.getElementById("argHighlight");
+      const codeRows = document.getElementById("codeRows");
+      const checkLayer = document.getElementById("checkLayer");
+      const callFlowLayer = document.getElementById("callFlowLayer");
+      const callFlowToken = document.getElementById("callFlowToken");
+      const returnFlowLayer = document.getElementById("returnFlowLayer");
+      const returnFlowToken = document.getElementById("returnFlowToken");
+      const consoleEmpty = document.getElementById("consoleEmpty");
+      const consoleFlashes = document.getElementById("consoleFlashes");
+      const consoleLines = document.getElementById("consoleLines");
+      const transferLayer = document.getElementById("transferLayer");
+      const transferArc = document.getElementById("transferArc");
+      const transferPill = document.getElementById("transferPill");
+      const transferPillRect = document.getElementById("transferPillRect");
+      const transferPillText = document.getElementById("transferPillText");
+
+      const btnPlay = document.getElementById("btnPlay");
+      const iconPause = document.getElementById("iconPause");
+      const iconPlay = document.getElementById("iconPlay");
+      const btnPrev = document.getElementById("btnPrev");
+      const btnNext = document.getElementById("btnNext");
+      const btnReset = document.getElementById("btnReset");
+      const scrubber = document.getElementById("scrubber");
+
+      const PREFIX_LEN = "Console.WriteLine(".length; // 18
+
+      // All visible source rows in Program.cs
+      const SOURCE_LINES = [
+        {
+          id: "L1", num: 1, cy: 72, indent: 0,
+          parts: [
+            { text: "Console", cls: "syn-type" },
+            { text: ".", cls: "syn-punct" },
+            { text: "WriteLine", cls: "syn-method" },
+            { text: "(", cls: "syn-punct" },
+            { text: '"Hello world!"', cls: "syn-string" },
+            { text: ");", cls: "syn-punct" }
+          ],
+          argText: '"Hello world!"', argCharOffset: PREFIX_LEN, argX: 234, argWidth: 126,
+          clickMs: 520
+        },
+        {
+          id: "L2", num: 2, cy: 106, indent: 0,
+          parts: [
+            { text: "Console", cls: "syn-type" },
+            { text: ".", cls: "syn-punct" },
+            { text: "WriteLine", cls: "syn-method" },
+            { text: "(", cls: "syn-punct" },
+            { text: '"Anton"', cls: "syn-string" },
+            { text: ");", cls: "syn-punct" }
+          ],
+          argText: '"Anton"', argCharOffset: PREFIX_LEN, argX: 234, argWidth: 66,
+          clickMs: 1620
+        },
+        {
+          id: "L3", num: 3, cy: 140, indent: 0,
+          parts: [
+            { text: "Example", cls: "syn-method" },
+            { text: "();", cls: "syn-punct" }
+          ],
+          clickMs: 2780
+        },
+        {
+          id: "L4", num: 4, cy: 174, indent: 0,
+          parts: [
+            { text: "Console", cls: "syn-type" },
+            { text: ".", cls: "syn-punct" },
+            { text: "WriteLine", cls: "syn-method" },
+            { text: "(", cls: "syn-punct" },
+            { text: '"Anton"', cls: "syn-string" },
+            { text: ");", cls: "syn-punct" }
+          ],
+          argText: '"Anton"', argCharOffset: PREFIX_LEN, argX: 234, argWidth: 66,
+          clickMs: 8120
+        },
+        {
+          id: "L6", num: 6, cy: 228, indent: 0,
+          parts: [
+            { text: "void", cls: "syn-keyword" },
+            { text: " ", cls: "syn-punct" },
+            { text: "Example", cls: "syn-method" },
+            { text: "()", cls: "syn-punct" }
+          ],
+          clickMs: 3320
+        },
+        {
+          id: "L7", num: 7, cy: 256, indent: 0,
+          parts: [
+            { text: "{", cls: "syn-punct" }
+          ]
+        },
+        {
+          id: "L8", num: 8, cy: 290, indent: 4,
+          parts: [
+            { text: "Console", cls: "syn-type" },
+            { text: ".", cls: "syn-punct" },
+            { text: "WriteLine", cls: "syn-method" },
+            { text: "(", cls: "syn-punct" },
+            { text: "1", cls: "syn-number" },
+            { text: ");", cls: "syn-punct" }
+          ],
+          argText: "1", argCharOffset: PREFIX_LEN, argX: 268, argWidth: 16,
+          clickMs: 3820
+        },
+        {
+          id: "L9", num: 9, cy: 324, indent: 4,
+          parts: [
+            { text: "Console", cls: "syn-type" },
+            { text: ".", cls: "syn-punct" },
+            { text: "WriteLine", cls: "syn-method" },
+            { text: "(", cls: "syn-punct" },
+            { text: "2", cls: "syn-number" },
+            { text: ");", cls: "syn-punct" }
+          ],
+          argText: "2", argCharOffset: PREFIX_LEN, argX: 268, argWidth: 16,
+          clickMs: 4920
+        },
+        {
+          id: "L10", num: 10, cy: 358, indent: 4,
+          parts: [
+            { text: "Console", cls: "syn-type" },
+            { text: ".", cls: "syn-punct" },
+            { text: "WriteLine", cls: "syn-method" },
+            { text: "(", cls: "syn-punct" },
+            { text: "3", cls: "syn-number" },
+            { text: ");", cls: "syn-punct" }
+          ],
+          argText: "3", argCharOffset: PREFIX_LEN, argX: 268, argWidth: 16,
+          clickMs: 6020
+        },
+        {
+          id: "L11", num: 11, cy: 390, indent: 0,
+          parts: [
+            { text: "}", cls: "syn-punct" }
+          ],
+          clickMs: 7280
+        }
+      ];
+
+      // Console output rows in execution order
+      const CONSOLE_ROWS = [
+        { text: "Hello world!", cy: 76, pillWidth: 118 },
+        { text: "Anton",        cy: 114, pillWidth: 66 },
+        { text: "1",            cy: 152, pillWidth: 34 },
+        { text: "2",            cy: 190, pillWidth: 34 },
+        { text: "3",            cy: 228, pillWidth: 34 },
+        { text: "Anton",        cy: 266, pillWidth: 66 }
+      ];
+
+      // Ordered timeline segments (in ms), Total = 9600 ms
+      const SEGMENTS = [
+        { type: "ready",       start: 0,    end: 350 },
+        { type: "print",       start: 350,  end: 1450, lineIdx: 0, outIdx: 0 },
+        { type: "print",       start: 1450, end: 2550, lineIdx: 1, outIdx: 1 },
+        { type: "call_start",  start: 2550, end: 3000, lineIdx: 2 },
+        { type: "call_jump",   start: 3000, end: 3650 },
+        { type: "print",       start: 3650, end: 4750, lineIdx: 6, outIdx: 2, inBody: true },
+        { type: "print",       start: 4750, end: 5850, lineIdx: 7, outIdx: 3, inBody: true },
+        { type: "print",       start: 5850, end: 6950, lineIdx: 8, outIdx: 4, inBody: true },
+        { type: "return_jump", start: 6950, end: 7600 },
+        { type: "call_done",   start: 7600, end: 7950, lineIdx: 2 },
+        { type: "print",       start: 7950, end: 9050, lineIdx: 3, outIdx: 5 },
+        { type: "done",        start: 9050, end: 9600 }
+      ];
+      const TOTAL_MS = 9600;
+
+      // Discrete teaching stops for Next / Prev buttons
+      const STOPS = [
+        0,
+        520,
+        1250,
+        1620,
+        2350,
+        2780,
+        3320,
+        3820,
+        4550,
+        4920,
+        5650,
+        6020,
+        6750,
+        7280,
+        7780,
+        8120,
+        8850,
+        9350
+      ];
+
+      // Completion timestamps for each executable row
+      const LINE_DONE_MS = {
+        0: 1200, // L1
+        1: 2300, // L2
+        2: 7720, // L3 Example(); completes only after body returns
+        3: 8800, // L4
+        6: 4500, // L8
+        7: 5600, // L9
+        8: 6700  // L10
+      };
+
+      const INDENT_PX = 34; // 4 spaces indent inside Example()
+
+      function el(tag, attrs, parent) {
+        const node = document.createElementNS(SVG_NS, tag);
+        if (attrs) {
+          for (const key in attrs) {
+            node.setAttribute(key, String(attrs[key]));
+          }
+        }
+        if (parent) parent.appendChild(node);
+        return node;
+      }
+
+      const doneBgNodes = {};
+      const checkNodes = {};
+      const codeTextNodes = {};
+      const consoleLineNodes = [];
+      const consoleFlashNodes = [];
+
+      // Build stationary Program.cs rows
+      SOURCE_LINES.forEach(function (line, idx) {
+        const cy = line.cy;
+        const baselineY = cy + 5;
+        const isExec = Object.prototype.hasOwnProperty.call(LINE_DONE_MS, idx);
+
+        if (isExec) {
+          const doneBg = el("rect", {
+            class: "stmt-done-bg",
+            x: 38,
+            y: cy - 15,
+            width: 430,
+            height: 30,
+            rx: 6
+          }, stmtBackgrounds);
+          doneBg.style.opacity = "0";
+          doneBgNodes[idx] = doneBg;
+        }
+
+        const rowG = el("g", {}, codeRows);
+        el("text", { class: "line-num", x: 56, y: baselineY }, rowG).textContent = String(line.num);
+
+        const codeX = 78 + (line.indent > 0 ? INDENT_PX : 0);
+        const codeText = el("text", { class: "code-line", x: codeX, y: baselineY }, rowG);
+        line.parts.forEach(function (p) {
+          const tspan = el("tspan", { class: p.cls }, codeText);
+          tspan.textContent = p.text;
+        });
+        codeTextNodes[idx] = codeText;
+
+        if (typeof line.clickMs === "number") {
+          const hit = el("rect", {
+            class: "stmt-hit",
+            x: 38,
+            y: cy - 15,
+            width: 430,
+            height: 30,
+            rx: 6
+          }, rowG);
+          hit.addEventListener("click", function () {
+            setPlaying(false);
+            currentMs = line.clickMs;
+            render(currentMs);
+          });
+        }
+
+        if (isExec) {
+          const check = el("text", {
+            class: "check-mark",
+            x: 454,
+            y: cy + 5
+          }, checkLayer);
+          check.style.opacity = "0";
+          check.textContent = "\u2713";
+          checkNodes[idx] = check;
+        }
+      });
+
+      // Build Console rows
+      CONSOLE_ROWS.forEach(function (row) {
+        const flash = el("rect", {
+          class: "console-flash",
+          x: 524,
+          y: row.cy - 15,
+          width: 214,
+          height: 30,
+          rx: 5
+        }, consoleFlashes);
+        flash.style.opacity = "0";
+        consoleFlashNodes.push(flash);
+
+        const outText = el("text", {
+          class: "console-line",
+          x: 532,
+          y: row.cy + 5
+        }, consoleLines);
+        outText.style.opacity = "0";
+        outText.textContent = row.text;
+        consoleLineNodes.push(outText);
+      });
+
+      function measureArgBoxes() {
+        SOURCE_LINES.forEach(function (line, idx) {
+          if (!line.argText) return;
+          try {
+            const textEl = codeTextNodes[idx];
+            const startPos = textEl.getStartPositionOfChar(line.argCharOffset);
+            const endPos = textEl.getEndPositionOfChar(line.argCharOffset + line.argText.length - 1);
+            const w = endPos.x - startPos.x;
+            if (w > 4) {
+              const pad = 4;
+              line.argX = startPos.x - pad;
+              line.argWidth = w + pad * 2;
+            }
+          } catch (_) {}
+        });
+      }
+
+      function clamp(v, lo, hi) {
+        return Math.max(lo, Math.min(hi, v));
+      }
+
+      function easeInOutCubic(t) {
+        return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      }
+
+      function quadBezier(p0, p1, p2, t) {
+        const u = 1 - t;
+        return {
+          x: u * u * p0.x + 2 * u * t * p1.x + t * t * p2.x,
+          y: u * u * p0.y + 2 * u * t * p1.y + t * t * p2.y
+        };
+      }
+
+      // Sample a 3-segment polyline (horizontal -> vertical -> horizontal) by arc length fraction
+      function samplePolyline(pts, frac) {
+        const lens = [];
+        let total = 0;
+        for (let i = 0; i < pts.length - 1; i++) {
+          const dx = pts[i + 1].x - pts[i].x;
+          const dy = pts[i + 1].y - pts[i].y;
+          const d = Math.hypot(dx, dy);
+          lens.push(d);
+          total += d;
+        }
+        let target = clamp(frac, 0, 1) * total;
+        for (let i = 0; i < lens.length; i++) {
+          if (target <= lens[i] || i === lens.length - 1) {
+            const local = lens[i] > 0 ? target / lens[i] : 0;
+            return {
+              x: pts[i].x + (pts[i + 1].x - pts[i].x) * local,
+              y: pts[i].y + (pts[i + 1].y - pts[i].y) * local
+            };
+          }
+          target -= lens[i];
+        }
+        return pts[pts.length - 1];
+      }
+
+      const CALL_POLY = [
+        { x: 38, y: 140 },
+        { x: 24, y: 140 },
+        { x: 24, y: 290 },
+        { x: 38, y: 290 }
+      ];
+
+      const RETURN_POLY = [
+        { x: 38, y: 390 },
+        { x: 24, y: 390 },
+        { x: 24, y: 140 },
+        { x: 38, y: 140 }
+      ];
+
+      function findSegment(t) {
+        for (let i = 0; i < SEGMENTS.length; i++) {
+          if (t < SEGMENTS[i].end || i === SEGMENTS.length - 1) {
+            return SEGMENTS[i];
+          }
+        }
+        return SEGMENTS[0];
+      }
+
+      function render(ms) {
+        const t = clamp(ms, 0, TOTAL_MS);
+        scrubber.value = String(Math.round(t));
+
+        activeLayer.style.opacity = "0";
+        argHighlight.style.opacity = "0";
+        transferLayer.style.opacity = "0";
+        callFlowLayer.style.opacity = "0";
+        returnFlowLayer.style.opacity = "0";
+
+        const seg = findSegment(t);
+
+        // Waiting state on Example(); (line 3) and bookmark on line 4
+        let waitingOpacity = 0;
+        if (t >= 3000 && t < 7520) {
+          waitingOpacity = t < 3180 ? clamp((t - 3000) / 180, 0, 1) : 1;
+        } else if (t >= 7520 && t < 7680) {
+          waitingOpacity = clamp(1 - (t - 7520) / 160, 0, 1);
+        }
+        waitingLayer.style.opacity = waitingOpacity.toFixed(3);
+
+        // Subtle scope tint around Example() definition while inside its body
+        let scopeOpacity = 0;
+        if (t >= 3420 && t < 7360) {
+          scopeOpacity = t < 3680 ? clamp((t - 3420) / 260, 0, 1) : 1;
+        } else if (t >= 7360 && t < 7620) {
+          scopeOpacity = clamp(1 - (t - 7360) / 260, 0, 1);
+        }
+        bodyScopeBox.style.opacity = scopeOpacity.toFixed(3);
+
+        // Completed statement states
+        for (const key in LINE_DONE_MS) {
+          const idx = Number(key);
+          const doneAt = LINE_DONE_MS[idx];
+          const comp = t >= doneAt ? clamp((t - doneAt) / 180, 0, 1) : 0;
+          doneBgNodes[idx].style.opacity = comp.toFixed(3);
+          checkNodes[idx].style.opacity = comp.toFixed(3);
+        }
+
+        // Console outputs
+        const printSegs = SEGMENTS.filter(function (s) { return s.type === "print"; });
+        let anyConsole = false;
+        printSegs.forEach(function (ps) {
+          const oi = ps.outIdx;
+          const activeMs = 240;
+          const travelMs = 580;
+          const landStart = ps.start + activeMs + travelMs * 0.9;
+          const landEnd = ps.start + activeMs + travelMs;
+          let outOp = 0;
+          let flashOp = 0;
+          if (t >= ps.end) {
+            outOp = 1;
+          } else if (t >= landEnd) {
+            outOp = 1;
+            const compP = clamp((t - landEnd) / (ps.end - landEnd), 0, 1);
+            flashOp = clamp(1 - compP / 0.7, 0, 1) * 0.85;
+          } else if (t >= landStart) {
+            outOp = clamp((t - landStart) / (landEnd - landStart), 0, 1);
+            flashOp = outOp * 0.9;
+          }
+          if (outOp > 0.01) anyConsole = true;
+          consoleLineNodes[oi].style.opacity = outOp.toFixed(3);
+          consoleFlashNodes[oi].style.opacity = flashOp.toFixed(3);
+        });
+        consoleEmpty.style.opacity = anyConsole ? "0" : "0.65";
+
+        // Active statement & transfers per segment type
+        if (seg.type === "print") {
+          const line = SOURCE_LINES[seg.lineIdx];
+          const outRow = CONSOLE_ROWS[seg.outIdx];
+          const local = t - seg.start;
+          const activeMs = 240;
+          const travelMs = 580;
+          const compMs = seg.end - seg.start - activeMs - travelMs;
+
+          let actOp = 1;
+          if (local < 120) {
+            actOp = clamp(local / 120, 0, 1);
+          } else if (local >= activeMs + travelMs) {
+            actOp = clamp(1 - (local - activeMs - travelMs) / (compMs * 0.55), 0, 1);
+          }
+
+          activeBox.setAttribute("y", String(line.cy - 15));
+          activeArrow.setAttribute("points", "61," + (line.cy - 5) + " 70," + line.cy + " 61," + (line.cy + 5));
+          activeLayer.style.opacity = actOp.toFixed(3);
+
+          if (local >= activeMs && local < activeMs + travelMs) {
+            const rawP = clamp((local - activeMs) / travelMs, 0, 1);
+            const eased = easeInOutCubic(rawP);
+
+            argHighlight.setAttribute("x", line.argX.toFixed(1));
+            argHighlight.setAttribute("y", String(line.cy - 11));
+            argHighlight.setAttribute("width", line.argWidth.toFixed(1));
+            argHighlight.style.opacity = (1 - rawP * 0.35).toFixed(3);
+
+            const argCenterX = line.argX + line.argWidth / 2;
+            const start = { x: argCenterX, y: line.cy - 10 };
+            const targetX = 532 + Math.min(outRow.pillWidth / 2 - 4, 54);
+            const end = { x: targetX, y: outRow.cy };
+            const ctrlY = Math.min(start.y, end.y) - 34;
+            const ctrl = { x: (start.x + end.x) / 2, y: ctrlY };
+
+            const pos = quadBezier(start, ctrl, end, eased);
+
+            transferArc.setAttribute(
+              "d",
+              "M " + start.x.toFixed(1) + " " + start.y.toFixed(1) +
+              " Q " + ctrl.x.toFixed(1) + " " + ctrl.y.toFixed(1) +
+              " " + end.x.toFixed(1) + " " + end.y.toFixed(1)
+            );
+            const arcOp = rawP < 0.15 ? rawP / 0.15 : (rawP > 0.85 ? (1 - rawP) / 0.15 : 1);
+            transferArc.style.opacity = (arcOp * 0.75).toFixed(3);
+
+            transferPillRect.setAttribute("x", String(-outRow.pillWidth / 2));
+            transferPillRect.setAttribute("width", String(outRow.pillWidth));
+            transferPillText.textContent = outRow.text;
+            transferPill.setAttribute("transform", "translate(" + pos.x.toFixed(1) + "," + pos.y.toFixed(1) + ")");
+
+            const pillOp = rawP < 0.12 ? rawP / 0.12 : (rawP > 0.88 ? (1 - rawP) / 0.12 : 1);
+            transferPill.style.opacity = pillOp.toFixed(3);
+            transferLayer.style.opacity = "1";
+          }
+        } else if (seg.type === "call_start") {
+          const line = SOURCE_LINES[seg.lineIdx];
+          const local = t - seg.start;
+          const actOp = local < 120 ? clamp(local / 120, 0, 1) : 1;
+          activeBox.setAttribute("y", String(line.cy - 15));
+          activeArrow.setAttribute("points", "61," + (line.cy - 5) + " 70," + line.cy + " 61," + (line.cy + 5));
+          activeLayer.style.opacity = actOp.toFixed(3);
+        } else if (seg.type === "call_jump") {
+          const rawP = clamp((t - seg.start) / (seg.end - seg.start), 0, 1);
+          const eased = easeInOutCubic(rawP);
+          const pos = samplePolyline(CALL_POLY, eased);
+          const flowOp = rawP < 0.15 ? rawP / 0.15 : (rawP > 0.88 ? (1 - rawP) / 0.12 : 1);
+          callFlowToken.setAttribute("cx", pos.x.toFixed(1));
+          callFlowToken.setAttribute("cy", pos.y.toFixed(1));
+          callFlowLayer.style.opacity = flowOp.toFixed(3);
+        } else if (seg.type === "return_jump") {
+          const rawP = clamp((t - seg.start) / (seg.end - seg.start), 0, 1);
+          const eased = easeInOutCubic(rawP);
+          const pos = samplePolyline(RETURN_POLY, eased);
+          const flowOp = rawP < 0.15 ? rawP / 0.15 : (rawP > 0.88 ? (1 - rawP) / 0.12 : 1);
+          returnFlowToken.setAttribute("cx", pos.x.toFixed(1));
+          returnFlowToken.setAttribute("cy", pos.y.toFixed(1));
+          returnFlowLayer.style.opacity = flowOp.toFixed(3);
+        } else if (seg.type === "call_done") {
+          const line = SOURCE_LINES[seg.lineIdx];
+          const rawP = clamp((t - seg.start) / (seg.end - seg.start), 0, 1);
+          const actOp = rawP < 0.45 ? 1 : clamp(1 - (rawP - 0.45) / 0.55, 0, 1);
+          activeBox.setAttribute("y", String(line.cy - 15));
+          activeArrow.setAttribute("points", "61," + (line.cy - 5) + " 70," + line.cy + " 61," + (line.cy + 5));
+          activeLayer.style.opacity = actOp.toFixed(3);
+        }
+      }
+
+      let playing = true;
+      let currentMs = 0;
+      let lastFrameTime = null;
+
+      function setPlaying(next) {
+        playing = next;
+        iconPause.style.display = playing ? "" : "none";
+        iconPlay.style.display = playing ? "none" : "";
+        btnPlay.setAttribute("aria-label", playing ? "Pause" : "Play");
+        if (playing) {
+          lastFrameTime = null;
+        }
+      }
+
+      function tick(now) {
+        if (playing) {
+          if (lastFrameTime !== null) {
+            const dt = Math.min(now - lastFrameTime, 100);
+            currentMs = (currentMs + dt) % TOTAL_MS;
+            render(currentMs);
+          }
+          lastFrameTime = now;
+        }
+        requestAnimationFrame(tick);
+      }
+
+      btnPlay.addEventListener("click", function () {
+        if (!playing && currentMs >= TOTAL_MS - 50) {
+          currentMs = 0;
+        }
+        setPlaying(!playing);
+      });
+
+      btnReset.addEventListener("click", function () {
+        setPlaying(false);
+        currentMs = 0;
+        render(currentMs);
+      });
+
+      btnPrev.addEventListener("click", function () {
+        setPlaying(false);
+        let prev = 0;
+        for (let i = 0; i < STOPS.length; i++) {
+          if (STOPS[i] < currentMs - 40) prev = STOPS[i];
+        }
+        currentMs = prev;
+        render(currentMs);
+      });
+
+      btnNext.addEventListener("click", function () {
+        setPlaying(false);
+        let next = STOPS[STOPS.length - 1];
+        for (let i = 0; i < STOPS.length; i++) {
+          if (STOPS[i] > currentMs + 40) {
+            next = STOPS[i];
+            break;
+          }
+        }
+        currentMs = next;
+        render(currentMs);
+      });
+
+      scrubber.addEventListener("input", function () {
+        setPlaying(false);
+        currentMs = Number(scrubber.value) || 0;
+        render(currentMs);
+      });
+
+      document.addEventListener("keydown", function (e) {
+        if (e.target === scrubber) return;
+        if (e.code === "Space") {
+          e.preventDefault();
+          btnPlay.click();
+        } else if (e.code === "ArrowRight") {
+          e.preventDefault();
+          btnNext.click();
+        } else if (e.code === "ArrowLeft") {
+          e.preventDefault();
+          btnPrev.click();
+        } else if (e.key === "r" || e.key === "R" || e.code === "Home") {
+          e.preventDefault();
+          btnReset.click();
+        }
+      });
+
+      // Starlight light/dark theme sync & iframe resize protocol
+      function applyTheme(theme) {
+        if (theme === "dark" || theme === "light") {
+          document.documentElement.dataset.theme = theme;
+        }
+      }
+
+      function detectInitialTheme() {
+        try {
+          const saved = window.localStorage.getItem("starlight-theme");
+          if (saved === "dark" || saved === "light") {
+            applyTheme(saved);
+            return;
+          }
+        } catch (_) {}
+        if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+          applyTheme("dark");
+        } else {
+          applyTheme("light");
+        }
+      }
+
+      let lastSentHeight = 0;
+      function notifyResize() {
+        const h = Math.ceil(root.getBoundingClientRect().height);
+        if (h > 0 && h !== lastSentHeight) {
+          lastSentHeight = h;
+          if (window.parent && window.parent !== window) {
+            window.parent.postMessage({ type: "course-visualization:resize", height: h }, "*");
+          }
+        }
+      }
+
+      window.addEventListener("message", function (event) {
+        const data = event && event.data;
+        if (!data || typeof data !== "object") return;
+        if (data.type === "course-visualization:theme" || data.type === "course-visualization:visible") {
+          if (data.theme) applyTheme(data.theme);
+          notifyResize();
+        }
+      });
+
+      detectInitialTheme();
+      measureArgBoxes();
+      render(0);
+      requestAnimationFrame(tick);
+
+      if (typeof ResizeObserver !== "undefined") {
+        const ro = new ResizeObserver(notifyResize);
+        ro.observe(root);
+      }
+      window.addEventListener("resize", notifyResize);
+
+      if (window.parent && window.parent !== window) {
+        window.parent.postMessage({ type: "course-visualization:ready" }, "*");
+      }
+      notifyResize();
+    })();
+  </script>
+</body>
+</html>
