@@ -190,6 +190,13 @@ Hello world!
 
 [00:04:22](https://www.youtube.com/watch?v=jLWY_id6nXU&t=262s) Odată terminată instrucțiunea de salut, execuția trece la instrucțiunea următoare, apoi la cea de după ea. [00:04:36](https://www.youtube.com/watch?v=jLWY_id6nXU&t=276s) Dacă o acțiune durează mult, acțiunile următoare o așteaptă. Această descriere privește programul secvențial din lecție; nu este o afirmație despre toate programele concurente.
 
+Animație: urmărește fiecare instrucțiune prin afișare și finalizare înainte ca următoarea să înceapă.
+Ritmul redării ilustrează ordinea execuției, nu timpul de procesor.
+
+<!-- <course-animation id="sequential-execution" source="internal/scenes/sequential_execution.py"> -->
+https://github.com/user-attachments/assets/00e9a0f0-849e-4743-b387-58f17c370a10
+<!-- </course-animation> -->
+
 <details>
 <summary>Prezică ieșirea dacă instrucțiunea care afișează 3 este mutată deasupra celei care afișează 1.</summary>
 
@@ -213,6 +220,12 @@ Console.WriteLine(3);
 [00:04:55](https://www.youtube.com/watch?v=jLWY_id6nXU&t=295s) Rularea înregistrată arată ieșire sosind cu pauze de o secundă. [00:04:57](https://www.youtube.com/watch?v=jLWY_id6nXU&t=297s) Cât timp un apel de pauză nu s-a terminat, instrucțiunea de afișare următoare nu a început. [00:05:04](https://www.youtube.com/watch?v=jLWY_id6nXU&t=304s) Când întârzierea se încheie, acel apel este considerat finalizat, iar execuția continuă.
 
 Ordinea rămâne aceeași; pauzele adăugate expun timpul petrecut în așteptare. Exemplele ulterioare omit întârzierile pentru a păstra lizibilitatea căilor de apel. Aceeași regulă de finalizare-înainte-de-continuare se aplică și dacă întârzierile rămân într-un corp de funcție.
+
+Animație: urmărește fiecare cronometru 0–1000 ms cât timp consola rămâne neschimbată, apoi urmărește următoarea afișare.
+
+<!-- <course-animation id="sleep-delay" source="internal/scenes/sleep_delay.py"> -->
+https://github.com/user-attachments/assets/c4b216dd-efb7-46e1-9c47-0573aa9b062f
+<!-- </course-animation> -->
 
 ## Definirea unei secvențe denumite
 
@@ -276,6 +289,12 @@ Anton
 ```
 
 Revenirea „la apel” descrie reluarea continuării sale. Nu înseamnă că același apel este executat din nou automat. Apelul este finalizat doar după ce corpul său se termină.
+
+Animație: urmărește `Example()` în corpul său, apoi înapoi la afișarea exterioară a lui `Anton` care așteaptă.
+
+<!-- <course-animation id="function-call-return" source="internal/scenes/function_call_return.py"> -->
+https://github.com/user-attachments/assets/8453bc1b-17c1-4413-a210-1609cc99ebec
+<!-- </course-animation> -->
 
 ## Rularea aceluiași corp din nou
 
@@ -407,6 +426,12 @@ Urmește fiecare transfer, în loc să te uiți doar pe tot fișierul de sus în
 5. [00:10:18](https://www.youtube.com/watch?v=jLWY_id6nXU&t=618s) Execuția revine la locul apelului din `Hello`.
 6. [00:10:25](https://www.youtube.com/watch?v=jLWY_id6nXU&t=625s) Deoarece aceea era ultima instrucțiune a lui `Hello`, și `Hello` se termină.
 7. [00:10:33](https://www.youtube.com/watch?v=jLWY_id6nXU&t=633s) Execuția revine din nou, de această dată la apelul de pornire. Cum nu mai este nimic după el, programul se încheie.
+
+Animație: urmărește ambele reveniri: `Other` → `Hello`, apoi `Hello` → apelul de pornire.
+
+<!-- <course-animation id="nested-calls" source="internal/scenes/nested_calls.py"> -->
+https://github.com/user-attachments/assets/d54c92a8-f04b-49b8-bf76-eb5cc59f52fb
+<!-- </course-animation> -->
 
 Descrierea mai scurtă „o funcție îl apelează pe `Hello`” funcționează la fel de bine: inversează care corp conține apelul, iar apelul intră întâi în `Hello`, îi afișează cele trei acțiuni în ordine și revine la acel apelant. Contează locul apelului și continuarea sa, nu care nume este cel exterior.
 
