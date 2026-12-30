@@ -300,18 +300,20 @@ https://github.com/user-attachments/assets/8453bc1b-17c1-4413-a210-1609cc99ebec
 
 [00:07:23](https://www.youtube.com/watch?v=jLWY_id6nXU&t=443s) Добавьте ещё один вызов после следующей внешней инструкции. Каждый вызов начинает то же тело с его первой инструкции; второй вызов не продолжает первый запуск с середины:
 
-```csharp
-Console.WriteLine("Anton");
-Example();
-Console.WriteLine("Anton");
-Example();
+Строка `+` выделяет добавленный второй вызов; остальные строки задают контекст.
 
-void Example()
-{
-    Console.WriteLine(1);
-    Console.WriteLine(2);
-    Console.WriteLine(3);
-}
+```diff
+ Console.WriteLine("Anton");
+ Example();
+ Console.WriteLine("Anton");
++Example();
+ 
+ void Example()
+ {
+     Console.WriteLine(1);
+     Console.WriteLine(2);
+     Console.WriteLine(3);
+ }
 ```
 
 [00:07:31](https://www.youtube.com/watch?v=jLWY_id6nXU&t=451s) Разбор снова входит в тело и повторяет все три действия. Результат для этой сокращённой стартовой последовательности:

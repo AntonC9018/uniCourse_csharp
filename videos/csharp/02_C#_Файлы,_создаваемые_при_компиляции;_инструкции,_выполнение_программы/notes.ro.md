@@ -300,18 +300,20 @@ https://github.com/user-attachments/assets/8453bc1b-17c1-4413-a210-1609cc99ebec
 
 [00:07:23](https://www.youtube.com/watch?v=jLWY_id6nXU&t=443s) Adaugă un alt apel după instrucțiunea următoare din exterior. Fiecare apel pornește același corp de la prima sa instrucțiune; al doilea apel nu reia de la mijlocul primei rulări:
 
-```csharp
-Console.WriteLine("Anton");
-Example();
-Console.WriteLine("Anton");
-Example();
+Linia `+` evidențiază al doilea apel adăugat; celelalte linii oferă context.
 
-void Example()
-{
-    Console.WriteLine(1);
-    Console.WriteLine(2);
-    Console.WriteLine(3);
-}
+```diff
+ Console.WriteLine("Anton");
+ Example();
+ Console.WriteLine("Anton");
++Example();
+ 
+ void Example()
+ {
+     Console.WriteLine(1);
+     Console.WriteLine(2);
+     Console.WriteLine(3);
+ }
 ```
 
 [00:07:31](https://www.youtube.com/watch?v=jLWY_id6nXU&t=451s) Traseul intră din nou în corp și repetă toate cele trei acțiuni. Rezultatul pentru această secvență de pornire scurtată este:
