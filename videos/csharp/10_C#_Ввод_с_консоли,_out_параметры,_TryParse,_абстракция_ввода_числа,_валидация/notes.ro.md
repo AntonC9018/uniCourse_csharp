@@ -29,7 +29,7 @@ Vocabularul necesar acestei construcții este:
 - **Validare și reguli de validitate:** validarea verifică dacă valorile sunt corecte și permise pentru program. Faptul că o valoare poate fi parcă este o cerință; respectarea unor reguli precum „B trebuie să fie cel puțin de două ori A” este alta.
 - **Depanare (debugging):** examinarea execuției și a valorilor intermediare pentru a afla de ce comportamentul diferă de cel intenționat.
 
-[Laboratorul conex de citire din consolă](../../../labs/1_basic/08_input.md) oferă exerciții cu parsare, parametri out și citire repetată. Codul său de exercițiu este o referință de studiu, nu o succesiune salvată a editărilor din înregistrare.
+[Laboratorul conex de citire din consolă](../../../labs/1_basic/10_input.md) oferă exerciții cu parsare, parametri out și citire repetată. Codul său de exercițiu este o referință de studiu, nu o succesiune salvată a editărilor din înregistrare.
 
 [00:00:21](https://www.youtube.com/watch?v=SSTFFX5heuY&t=21s) Aria de validare de aici este un răspuns da-sau-nu returnat, cu mesaje afișate în timpul verificării. [00:00:37](https://www.youtube.com/watch?v=SSTFFX5heuY&t=37s) Numerele de eroare reprezentate prin constante, raportarea bazată pe excepții și returnarea mai multor erori ca date sunt propuse pentru video-uri ulterioare. Afișarea mai multor mesaje până la sfârșitul acestei lecții nu implementează o colecție structurată de erori. Și alte abordări pentru intrarea nullable sunt amânate.
 

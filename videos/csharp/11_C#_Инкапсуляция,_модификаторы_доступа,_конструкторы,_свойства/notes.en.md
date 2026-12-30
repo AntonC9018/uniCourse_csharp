@@ -24,7 +24,7 @@ The ideas and terms used below are:
 - **`value`, PascalCase, and underscore naming:** `value` is the implicit parameter of a property setter. PascalCase starts words with capitals, as in `Health`; private fields conventionally use a leading underscore, as in `_health`.
 - **Reference, dynamic memory, and temporary stack storage:** a reference identifies an object; the lesson draws the object in dynamic memory and parameters in temporary memory to distinguish their lifetimes. The drawn numeric addresses are explanatory labels, not addresses a normal C# reference exposes.
 
-The related [encapsulation lab](../../../labs/1_basic/17_encapsulation.md) applies these ideas to a library. Its additional filtering tasks go beyond this combat walkthrough.
+The related [encapsulation lab](../../../labs/1_basic/20_encapsulation.md) applies these ideas to a library. Its additional filtering tasks go beyond this combat walkthrough.
 
 The combat source is not present in this checkout. Each code block below is a **simplified reconstruction of the linked video state**, with consistent names for clarity, rather than an exact committed snapshot. The one immutable lab citation is identified as a related example. These stages are alternatives and successive edits, not blocks to paste together into one program.
 

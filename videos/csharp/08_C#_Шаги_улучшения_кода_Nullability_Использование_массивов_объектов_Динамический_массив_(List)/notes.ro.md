@@ -26,7 +26,7 @@ Iată termenii folosiți pe parcurs:
 - **Lambda, predicat, delegat, suprasarcină și polimorfism:** o lambda precum `enemy => enemy.Stats.Health <= 0` furnizează o funcție mică; un predicat întoarce o decizie booleană. Un delegat reprezintă un comportament invocabil, o suprasarcină este o altă formă a unei operații invocabile, iar polimorfismul permite ca o interfață sau o operație să reprezinte comportamente diferite. Videoclipul folosește sintaxa de filtrare, dar amână aceste mecanisme mai profunde.
 - **NullReferenceException și invariant:** `NullReferenceException` este eșecul din runtime la accesarea unui membru prin `null`; un invariant este o proprietate pe care programul trebuie să o păstreze adevărată, precum „un joc în desfășurare are un jucător”.
 
-Exersează-te cu laboratorul real [program-improvement](../../../labs/1_basic/13_improvement_techniques.md), care aplică gruparea, tablourile, buclele și funcțiile unei biblioteci cu cinci cărți. Urmează apoi [laboratorul de nullability](../../../labs/1_basic/14_nullability.md). Exercițiul cu biblioteca este practică, nu codul de luptă din înregistrare.
+Exersează-te cu laboratorul real [program-improvement](../../../labs/1_basic/16_improvement_techniques.md), care aplică gruparea, tablourile, buclele și funcțiile unei biblioteci cu cinci cărți. Urmează apoi [laboratorul de nullability](../../../labs/1_basic/17_nullability.md). Exercițiul cu biblioteca este practică, nu codul de luptă din înregistrare.
 
 Nu a fost disponibil niciun commit exact al sursei de luptă în dovezile verificate. Toate fragmentele de cod de mai jos sunt reconstrucții simplificate ale stărilor videoclipului legat, cu nume sau date scurtate unde ajută; nu sunt prezentate ca fișiere exacte din commituri.
 

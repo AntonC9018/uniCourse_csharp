@@ -27,7 +27,7 @@ The terms used along the way are:
 - **Access modifiers:** `public` permits outside access, `private` confines access to the declaring type, and `protected` permits access from the declaring class and its descendants.
 - **Serialization and identifier:** serialization represents an object's data for storage or transfer; an identifier distinguishes an entity in that representation.
 
-For practice, the repository's [polymorphism and interfaces lab](../../../labs/1_basic/18_interface.md) asks for menu commands implemented once with delegates and once with interfaces.
+For practice, the repository's [polymorphism and interfaces lab](../../../labs/1_basic/21_interface.md) asks for menu commands implemented once with delegates and once with interfaces.
 
 The recording is the source for the successive demonstration states below. The owned checkout does not provide committed source for these exact snippets, so they are labeled **simplified video-state reconstructions**, not exact repository versions. Each sample's nearby timestamp identifies its recorded context. Class declarations and call-site statements are shown together for explanation; place those statements inside the containing program's execution method when assembling a runnable program. Table diagrams describe the lesson's dispatch model; actual runtime layouts, instruction selection, and optimizations are implementation details.
 

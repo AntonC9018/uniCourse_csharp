@@ -25,7 +25,7 @@ Ideile și termenii folosiți mai jos sunt:
 - **`value`, PascalCase și convenția cu liniuță de subliniere:** `value` este parametrul implicit al unui setter de proprietate. PascalCase începe cuvintele cu majuscule, ca în `Health`; câmpurile private folosesc convențional o liniuță de subliniere la început, ca în `_health`.
 - **Referință, memorie dinamică și stocare temporară pe stivă:** o referință identifică un obiect; lecția desenează obiectul în memorie dinamică și parametrii în memorie temporară, pentru a le deosebi duratele de viață. Adresele numerice desenate sunt etichete explicative, nu adrese pe care o referință C# obișnuită le expune.
 
-[Laboratorul de încapsulare](../../../labs/1_basic/17_encapsulation.md) aplică aceste idei unei biblioteci. Sarcinile sale suplimentare de filtrare depășesc această parcurgere a luptei.
+[Laboratorul de încapsulare](../../../labs/1_basic/20_encapsulation.md) aplică aceste idei unei biblioteci. Sarcinile sale suplimentare de filtrare depășesc această parcurgere a luptei.
 
 Sursa de luptă nu este prezentă în acest checkout. Fiecare bloc de cod de mai jos este o **reconstrucție simplificată a stării din videoclipul asociat**, cu denumiri coerente pentru claritate, nu o versiune exactă din commit. Singura citare de laborator imutabilă este identificată drept exemplu conex. Aceste etape sunt alternative și modificări succesive, nu blocuri de lipit împreună într-un singur program.
 

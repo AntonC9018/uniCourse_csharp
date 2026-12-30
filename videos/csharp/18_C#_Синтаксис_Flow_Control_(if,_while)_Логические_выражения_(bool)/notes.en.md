@@ -22,7 +22,7 @@ The vocabulary you will meet is:
 - **`Random`** supplies pseudorandom numbers through `Next`. Its **`maxValue` parameter** is an exclusive upper bound. The **remainder operator** `%` gives the remainder after division.
 - **Console input** arrives as text. **Parsing** attempts to convert that text to a number. **`int.TryParse`** reports success with a bool and writes the number through an **`out` parameter**, a parameter assigned by the called function.
 
-For related practice, use the repository's [bool lab](../../../labs/1_basic/06_bool.md) and [flow-control lab](../../../labs/1_basic/07_flow_control.md).
+For related practice, use the repository's [bool lab](../../../labs/1_basic/08_bool.md) and [flow-control lab](../../../labs/1_basic/09_flow_control.md).
 
 **Scope:** the opening names `if`, `while`, and `for`, but the worked lesson develops bool expressions, `if/else`, `while`, `break`, `continue`, `do ... while`, and retrying input. It does not develop `for` syntax. Functions, variables, and console input are supporting tools rather than subjects retaught in full. The first parse branch uses bools before their detailed explanation; ending an infinite loop is also introduced only after the loop itself.
 
@@ -30,7 +30,7 @@ Code samples below are simplified reconstructions of the timestamped video state
 
 ## Choose the hidden number and read a first guess
 
-[00:00:26](https://www.youtube.com/watch?v=mj9E9BhOAhU&t=26s) Start by choosing the hidden number. `Random` is the number generator, and `Next()` is a function call that obtains a nonnegative integer. Taking its remainder on division by 100 restricts the result to 0 through 99, inclusive:
+[00:00:26](https://www.youtube.com/watch?v=mj9E9BhOAhU&t=26s) Start by choosing the hidden number. `Random` is the number generator, and `Next()` is a function call that obtains a nonnegative integer. Taking its remainder on division by 100 restricts the result to 0 through 99 inclusive:
 
 ```csharp
 var random = new Random();

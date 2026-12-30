@@ -28,7 +28,7 @@ Termenii folosiți pe parcurs sunt:
 - **Modificatori de acces:** `public` permite accesul din exterior, `private` limitează accesul la tipul care declară, iar `protected` permite accesul din clasa declarantă și din descendenții ei.
 - **Serializare și identificator:** serializarea reprezintă datele unui obiect pentru stocare sau transfer; un identificator distinge o entitate în acea reprezentare.
 
-Pentru practici, [laboratorul de polimorfism și interfețe](../../../labs/1_basic/18_interface.md) din depozit cere comenzi de meniu implementate o dată cu delegate-uri și o dată cu interfețe.
+Pentru practici, [laboratorul de polimorfism și interfețe](../../../labs/1_basic/21_interface.md) din depozit cere comenzi de meniu implementate o dată cu delegate-uri și o dată cu interfețe.
 
 Înregistrarea este sursa pentru stările de demonstrare succesive de mai jos. Clonarea deținută nu oferă sursă commitată pentru aceste fragmente exacte, astfel că sunt etichetate drept **reconstrucții simplificate ale stărilor din videoclip**, nu versiuni exacte din depozit. Marcajul de timp apropiat al fiecărei mostre îi identifică contextul înregistrat. Declarațiile de clase și instrucțiunile de la locul apelului sunt prezentate împreună pentru explicație; puneți acele instrucțiuni în metoda de execuție a programului care le conține când asamblați un program rulabil. Diagramele cu tabele descriu modelul de dispecerizare al lecției; machetele reale de memorie, selecția instrucțiunilor și optimizările sunt detalii de implementare.
 

@@ -23,7 +23,7 @@ Vocabularul pe care îl vei întâlni este:
 - **`Random`** furnizează numere pseudorandom prin `Next`. **Parametrul său `maxValue`** este o limită superioară exclusivă. **Operatorul rest** `%` dă restul împărțirii.
 - **Intrarea de la consolă** vine ca text. **Parsarea** încearcă să convertească acel text într-un număr. **`int.TryParse`** raportează succesul printr-un bool și scrie numărul printr-un **parametru `out`**, adică un parametru asignat de funcția apelată.
 
-Pentru exerciții înrudite, folosește [laboratorul bool](../../../labs/1_basic/06_bool.md) și [laboratorul de control al fluxului](../../../labs/1_basic/07_flow_control.md) din repository.
+Pentru exerciții înrudite, folosește [laboratorul bool](../../../labs/1_basic/08_bool.md) și [laboratorul de control al fluxului](../../../labs/1_basic/09_flow_control.md) din repository.
 
 **Domeniul:** deschiderea îi numește pe `if`, `while` și `for`, dar lecția desfășurată dezvoltă expresiile bool, `if/else`, `while`, `break`, `continue`, `do ... while` și reluarea citirii. Nu dezvoltă sintaxa lui `for`. Funcțiile, variabilele și intrarea de la consolă sunt unelte de sprijin, nu subiecte redate din nou în întregime. Prima ramură de parsare folosește valori bool înainte de explicația lor detaliată; ieșirea dintr-o buclă infinită este introdusă abia după buclă.
 

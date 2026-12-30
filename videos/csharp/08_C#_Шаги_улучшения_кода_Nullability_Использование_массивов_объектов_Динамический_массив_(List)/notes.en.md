@@ -25,7 +25,7 @@ These are the terms used along the way:
 - **Lambda, predicate, delegate, overload, and polymorphism:** a lambda such as `enemy => enemy.Stats.Health <= 0` supplies a small function; a predicate returns a Boolean decision. A delegate represents callable behavior, an overload is another form of a callable operation, and polymorphism lets one interface or operation represent different behavior. The video uses the filter syntax but postpones these deeper mechanics.
 - **NullReferenceException and invariant:** `NullReferenceException` is the runtime failure from accessing a member through `null`; an invariant is a property the program must keep true, such as “a running game has a player.”
 
-Practice with the actual [program-improvement lab](../../../labs/1_basic/13_improvement_techniques.md), which applies grouping, arrays, loops, and functions to a five-book library. The [nullability lab](../../../labs/1_basic/14_nullability.md) follows it. The library exercise is practice, not the combat code shown in the recording.
+Practice with the actual [program-improvement lab](../../../labs/1_basic/16_improvement_techniques.md), which applies grouping, arrays, loops, and functions to a five-book library. The [nullability lab](../../../labs/1_basic/17_nullability.md) follows it. The library exercise is practice, not the combat code shown in the recording.
 
 No exact combat-source commit was available in the inspected checkout evidence. All combat snippets below are simplified reconstructions of the linked video states, with shortened names or data where helpful; they are not claimed as exact committed files.
 

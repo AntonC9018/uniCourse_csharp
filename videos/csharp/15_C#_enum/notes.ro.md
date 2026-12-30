@@ -22,7 +22,7 @@ Termenii folosiți pe parcurs sunt:
 - **Aserțiune, diagnostic și excepție:** o aserțiune verifică o presupunere în timpul dezvoltării. `Debug.Assert` și `Debug.Fail` raportează diagnostice; o excepție întrerupe execuția normală și poate termina programul dacă nu este tratată.
 - **Tablou și santinelă `Count`:** un tablou stochează un număr fix de elemente. O santinelă este un marcaj special; un membru final `Count` poate marca numărul de alegeri reale într-o convenție de numerotare consecutivă, pornită de la zero.
 
-[Laboratorul de `enum`](../../../labs/1_basic/09_enum.md) oferă un exercițiu separat cu semaforul. Tot codul de mai jos este o reconstrucție scurtă a stărilor din videoclipul legat, cu corectările identificate unde este necesar. Nicio sursă locală inspectată nu conține aceste stări exacte ale programului cu bomba, deci mostrele nu sunt prezentate ca cod identic cu un commit.
+[Laboratorul de `enum`](../../../labs/1_basic/11_enum.md) oferă un exercițiu separat cu semaforul. Tot codul de mai jos este o reconstrucție scurtă a stărilor din videoclipul legat, cu corectările identificate unde este necesar. Nicio sursă locală inspectată nu conține aceste stări exacte ale programului cu bomba, deci mostrele nu sunt prezentate ca cod identic cu un commit.
 
 # Începe cu un șir
 
@@ -639,7 +639,7 @@ Nu. Valorile omise continuă de la 5, deci santinela urmează succesiunea numeri
 
 Lecția construiește o reprezentare și o funcție de conversie, în loc să rezolve regulile complete de dezarmare a bombei. [00:04:32](https://www.youtube.com/watch?v=LLfU1a7pTxg&t=272s) Conversia în text este amânată pentru scurt, apoi implementată. [00:11:51](https://www.youtube.com/watch?v=LLfU1a7pTxg&t=711s) Sintaxa `switch` mai complicată este amânată. [00:21:29](https://www.youtube.com/watch?v=LLfU1a7pTxg&t=1289s) Aplicarea aritmeticii modulare este omisă; tehnica cerută este conversia între o enumerare și întregul ei de bază.
 
-Pentru practică dincolo de exemplul lucrat din videoclip, folosește [laboratorul de `enum`](../../../labs/1_basic/09_enum.md). Acesta îți cere să modelezi un semafor, să mapezi fiecare culoare la o acțiune, să afișezi acțiunea, să avansezi starea și să demonstrezi parcurgerea ciclică. Este un exercițiu separat, nu cod implementat în acest videoclip. Păstrează etichetele de afișare separate de numele membrilor enumerării și reține că un cast nu validează o alegere.
+Pentru practică dincolo de exemplul lucrat din videoclip, folosește [laboratorul de `enum`](../../../labs/1_basic/11_enum.md). Acesta îți cere să modelezi un semafor, să mapezi fiecare culoare la o acțiune, să afișezi acțiunea, să avansezi starea și să demonstrezi parcurgerea ciclică. Este un exercițiu separat, nu cod implementat în acest videoclip. Păstrează etichetele de afișare separate de numele membrilor enumerării și reține că un cast nu validează o alegere.
 
 # Istoricul modificărilor de cod
 

@@ -25,7 +25,7 @@ Vocabularul de mai jos este o prezentare anticipată. Fiecare idee este explicat
 - **Vocabular opțional pentru exerciții:** o verificare de contract confirmă o condiție obligatorie; o aserțiune verifică o condiție așteptată, iar o excepție raportează un eșec. Acestea sunt amintite doar în materialul de studiu ulterior.
 - **Obiect, adresă și referință:** un obiect grupează date conexe. O adresă identifică unde se află în memorie; o referință permite programului să ajungă la acel obiect printr-o valoare transmisă separat.
 
-[Laboratorul Algoritmi](../../../labs/1_basic/11_algorithms.md) din depozit identifică această înregistrare. [Laboratorul de implementare în C#](../../../labs/1_basic/12_algorithms_code.md) este o temă de practică ulterioară, nu o implementare realizată în acest videoclip.
+[Laboratorul Algoritmi](../../../labs/1_basic/13_algorithms.md) din depozit identifică această înregistrare. [Laboratorul de implementare în C#](../../../labs/1_basic/14_algorithms_code.md) este o temă de practică ulterioară, nu o implementare realizată în acest videoclip.
 
 Înregistrarea se concentrează pe construirea și explicarea algoritmilor. Ea arată cum se mapează pașii de însumare în cod, dar nu creează, nu construiește și nu rulează niciun proiect. Împărțirea detaliată a fișierului, citirea cu buffere și un program complet de procesare a fișierelor rămân în afara scopului ei.
 
@@ -137,6 +137,7 @@ lengths = lengths of all the lines
 total = sum of lengths
 average = total / number of lengths
 ```
+
 
 [00:09:07](https://www.youtube.com/watch?v=C6plSGSYuyc&t=547s) Împărțirea completează formula, dar operația „sumă” ascunde încă muncă.
 
@@ -472,7 +473,7 @@ Limitele înregistrării sunt:
 - [00:26:41](https://www.youtube.com/watch?v=C6plSGSYuyc&t=1601s) Împărțirea fișierului este schițată, nu implementată complet.
 - [00:30:42](https://www.youtube.com/watch?v=C6plSGSYuyc&t=1842s) Imaginea cu celule de memorie explică structura unui algoritm; ea nu impune o dispunere a memoriei pentru un anumit runtime.
 
-**Practică suplimentară, nepredată în acest videoclip:** [laboratorul de implementare în C#](../../../labs/1_basic/12_algorithms_code.md) cere o funcție de algoritm care lucrează doar cu parametrii săi și nu afișează nimic. Tablourile, inclusiv tabloul de ieșire, sunt create de funcția principală și transmise ca argumente; algoritmul scrie răspunsul său în tabloul de ieșire, iar doar funcția principală afișează. Variantele de practică folosesc atât bucle `while`, cât și `for`. Aceste cerințe extind înregistrarea curentă într-un exercițiu de implementare.
+**Practică suplimentară, nepredată în acest videoclip:** [laboratorul de implementare în C#](../../../labs/1_basic/14_algorithms_code.md) cere o funcție de algoritm care lucrează doar cu parametrii săi și nu afișează nimic. Tablourile, inclusiv tabloul de ieșire, sunt create de funcția principală și transmise ca argumente; algoritmul scrie răspunsul său în tabloul de ieșire, iar doar funcția principală afișează. Variantele de practică folosesc atât bucle `while`, cât și `for`. Aceste cerințe extind înregistrarea curentă într-un exercițiu de implementare.
 
 Acel laborator ulterior propune și **verificări de contract** opționale, adică verificări că tablourile au lungimi acceptabile, folosind o aserțiune sau o excepție. O aserțiune verifică o condiție așteptată; o excepție raportează o eșec prin mecanismul de erori al limbajului. Aceste tehnici aparțin materialului ulterior. Practica suplimentară include și numărarea valorilor peste un prag, găsirea uneia sau a două cele mai mari valori, generarea numerelor prime sau calcularea numerelor Fibonacci. Nimic din toate acestea nu este necesar pentru a înțelege descompunerea din acest videoclip.
 

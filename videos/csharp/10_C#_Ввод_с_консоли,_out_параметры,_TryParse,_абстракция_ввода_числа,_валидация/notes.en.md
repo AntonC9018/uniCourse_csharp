@@ -28,7 +28,7 @@ The vocabulary needed for that construction is:
 - **Validation and validity rules:** validation checks whether values are correct and allowable for the program. Being parseable is one requirement; satisfying rules such as “B must be at least twice A” is another.
 - **Debugging:** examining execution and intermediate values to find why behavior differs from what was intended.
 
-The related [console-input lab](../../../labs/1_basic/08_input.md) provides practice with parsing, out parameters, and repeated input. Its exercise code is a study reference, not a saved sequence of the recording's edits.
+The related [console-input lab](../../../labs/1_basic/10_input.md) provides practice with parsing, out parameters, and repeated input. Its exercise code is a study reference, not a saved sequence of the recording's edits.
 
 [00:00:21](https://www.youtube.com/watch?v=SSTFFX5heuY&t=21s) The validation scope here is a returned yes-or-no answer, with messages printed while checking. [00:00:37](https://www.youtube.com/watch?v=SSTFFX5heuY&t=37s) Error numbers represented by constants, exception-based reporting, and returning several errors as data are proposed for later videos. Printing several messages by the end of this lesson does not implement a structured collection of errors. Other approaches to nullable input are also deferred.
 
