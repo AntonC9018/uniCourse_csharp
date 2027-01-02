@@ -442,8 +442,12 @@ Follow each transfer rather than just reading down the entire file:
 
 Animation: follow both returns: `Other` → `Hello`, then `Hello` → the startup call.
 
-<!-- <course-animation id="nested-calls" source="internal/scenes/nested_calls.py"> -->
-https://github.com/user-attachments/assets/d54c92a8-f04b-49b8-bf76-eb5cc59f52fb
+<!-- <course-animation id="nested-calls" source="internal/scenes/nested_calls.html"> -->
+<!-- <visualization src="nested_calls.html" title="Nested Calls"> -->
+
+[▶ Nested Calls (interactive visualization on the course site)](https://csharp.curmanschii.top/video-scenes/videos/csharp/jlwy-id6nxu/nested_calls.html)
+
+<!-- </visualization> -->
 <!-- </course-animation> -->
 
 The shorter description “a function calls Hello” works the same way: reverse which body contains the call, and the call enters `Hello` first, prints its three actions in order, and returns to that caller. What matters is the call site and its continuation, not which name is the outer one.
