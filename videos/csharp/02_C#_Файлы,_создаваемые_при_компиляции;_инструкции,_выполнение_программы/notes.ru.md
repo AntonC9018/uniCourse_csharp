@@ -193,8 +193,12 @@ Hello world!
 Анимация: проследите за каждой инструкцией через печать и завершение до начала следующей.
 Темп воспроизведения иллюстрирует порядок выполнения, а не время процессора.
 
-<!-- <course-animation id="sequential-execution" source="internal/scenes/sequential_execution.py"> -->
-https://github.com/user-attachments/assets/00e9a0f0-849e-4743-b387-58f17c370a10
+<!-- <course-animation id="sequential-execution" source="internal/scenes/sequential_execution.html"> -->
+<!-- <visualization src="sequential_execution.html" title="Sequential Execution"> -->
+
+[▶ Sequential Execution (interactive visualization on the course site)](https://csharp.curmanschii.top/video-scenes/videos/csharp/jlwy-id6nxu/sequential_execution.html)
+
+<!-- </visualization> -->
 <!-- </course-animation> -->
 
 <details>
@@ -223,8 +227,12 @@ Console.WriteLine(3);
 
 Анимация: следите за каждым таймером 0–1000 мс, пока консоль остаётся неизменной, а затем за следующей печатью.
 
-<!-- <course-animation id="sleep-delay" source="internal/scenes/sleep_delay.py"> -->
-https://github.com/user-attachments/assets/c4b216dd-efb7-46e1-9c47-0573aa9b062f
+<!-- <course-animation id="sleep-delay" source="internal/scenes/sleep_delay.html"> -->
+<!-- <visualization src="sleep_delay.html" title="Sleep Delay"> -->
+
+[▶ Sleep Delay (interactive visualization on the course site)](https://csharp.curmanschii.top/video-scenes/videos/csharp/jlwy-id6nxu/sleep_delay.html)
+
+<!-- </visualization> -->
 <!-- </course-animation> -->
 
 ## Определение именованной последовательности
@@ -292,8 +300,12 @@ Anton
 
 Анимация: проследите вход в тело `Example()`, а затем возврат к ожидающей внешней печати `Anton`.
 
-<!-- <course-animation id="function-call-return" source="internal/scenes/function_call_return.py"> -->
-https://github.com/user-attachments/assets/8453bc1b-17c1-4413-a210-1609cc99ebec
+<!-- <course-animation id="function-call-return" source="internal/scenes/function_call_return.html"> -->
+<!-- <visualization src="function_call_return.html" title="Function Call Return"> -->
+
+[▶ Function Call Return (interactive visualization on the course site)](https://csharp.curmanschii.top/video-scenes/videos/csharp/jlwy-id6nxu/function_call_return.html)
+
+<!-- </visualization> -->
 <!-- </course-animation> -->
 
 ## Повторное выполнение того же тела
@@ -431,8 +443,12 @@ void Other()
 
 Анимация: проследите оба возврата: `Other` → `Hello`, затем `Hello` → стартовый вызов.
 
-<!-- <course-animation id="nested-calls" source="internal/scenes/nested_calls.py"> -->
-https://github.com/user-attachments/assets/d54c92a8-f04b-49b8-bf76-eb5cc59f52fb
+<!-- <course-animation id="nested-calls" source="internal/scenes/nested_calls.html"> -->
+<!-- <visualization src="nested_calls.html" title="Nested Calls"> -->
+
+[▶ Nested Calls (interactive visualization on the course site)](https://csharp.curmanschii.top/video-scenes/videos/csharp/jlwy-id6nxu/nested_calls.html)
+
+<!-- </visualization> -->
 <!-- </course-animation> -->
 
 Более короткое описание «функция вызывает `Hello`» работает так же: поменяйте местами, в каком теле находится вызов, и вызов сначала войдёт в `Hello`, напечатает его три действия по порядку и вернётся к этому вызывающему коду. Важны место вызова и его продолжение, а не то, какое имя внешнее.

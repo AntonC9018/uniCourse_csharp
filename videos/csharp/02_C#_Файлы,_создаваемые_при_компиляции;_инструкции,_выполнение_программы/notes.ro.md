@@ -193,8 +193,12 @@ Hello world!
 Animație: urmărește fiecare instrucțiune prin afișare și finalizare înainte ca următoarea să înceapă.
 Ritmul redării ilustrează ordinea execuției, nu timpul de procesor.
 
-<!-- <course-animation id="sequential-execution" source="internal/scenes/sequential_execution.py"> -->
-https://github.com/user-attachments/assets/00e9a0f0-849e-4743-b387-58f17c370a10
+<!-- <course-animation id="sequential-execution" source="internal/scenes/sequential_execution.html"> -->
+<!-- <visualization src="sequential_execution.html" title="Sequential Execution"> -->
+
+[▶ Sequential Execution (interactive visualization on the course site)](https://csharp.curmanschii.top/video-scenes/videos/csharp/jlwy-id6nxu/sequential_execution.html)
+
+<!-- </visualization> -->
 <!-- </course-animation> -->
 
 <details>
@@ -223,8 +227,12 @@ Ordinea rămâne aceeași; pauzele adăugate expun timpul petrecut în așteptar
 
 Animație: urmărește fiecare cronometru 0–1000 ms cât timp consola rămâne neschimbată, apoi urmărește următoarea afișare.
 
-<!-- <course-animation id="sleep-delay" source="internal/scenes/sleep_delay.py"> -->
-https://github.com/user-attachments/assets/c4b216dd-efb7-46e1-9c47-0573aa9b062f
+<!-- <course-animation id="sleep-delay" source="internal/scenes/sleep_delay.html"> -->
+<!-- <visualization src="sleep_delay.html" title="Sleep Delay"> -->
+
+[▶ Sleep Delay (interactive visualization on the course site)](https://csharp.curmanschii.top/video-scenes/videos/csharp/jlwy-id6nxu/sleep_delay.html)
+
+<!-- </visualization> -->
 <!-- </course-animation> -->
 
 ## Definirea unei secvențe denumite
@@ -292,8 +300,12 @@ Revenirea „la apel” descrie reluarea continuării sale. Nu înseamnă că ac
 
 Animație: urmărește `Example()` în corpul său, apoi înapoi la afișarea exterioară a lui `Anton` care așteaptă.
 
-<!-- <course-animation id="function-call-return" source="internal/scenes/function_call_return.py"> -->
-https://github.com/user-attachments/assets/8453bc1b-17c1-4413-a210-1609cc99ebec
+<!-- <course-animation id="function-call-return" source="internal/scenes/function_call_return.html"> -->
+<!-- <visualization src="function_call_return.html" title="Function Call Return"> -->
+
+[▶ Function Call Return (interactive visualization on the course site)](https://csharp.curmanschii.top/video-scenes/videos/csharp/jlwy-id6nxu/function_call_return.html)
+
+<!-- </visualization> -->
 <!-- </course-animation> -->
 
 ## Rularea aceluiași corp din nou
@@ -431,8 +443,12 @@ Urmește fiecare transfer, în loc să te uiți doar pe tot fișierul de sus în
 
 Animație: urmărește ambele reveniri: `Other` → `Hello`, apoi `Hello` → apelul de pornire.
 
-<!-- <course-animation id="nested-calls" source="internal/scenes/nested_calls.py"> -->
-https://github.com/user-attachments/assets/d54c92a8-f04b-49b8-bf76-eb5cc59f52fb
+<!-- <course-animation id="nested-calls" source="internal/scenes/nested_calls.html"> -->
+<!-- <visualization src="nested_calls.html" title="Nested Calls"> -->
+
+[▶ Nested Calls (interactive visualization on the course site)](https://csharp.curmanschii.top/video-scenes/videos/csharp/jlwy-id6nxu/nested_calls.html)
+
+<!-- </visualization> -->
 <!-- </course-animation> -->
 
 Descrierea mai scurtă „o funcție îl apelează pe `Hello`” funcționează la fel de bine: inversează care corp conține apelul, iar apelul intră întâi în `Hello`, îi afișează cele trei acțiuni în ordine și revine la acel apelant. Contează locul apelului și continuarea sa, nu care nume este cel exterior.
