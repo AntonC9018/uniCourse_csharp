@@ -32,7 +32,7 @@ Pentru practici, [laboratorul de polimorfism și interfețe](../../../labs/1_bas
 
 Înregistrarea este sursa pentru stările de demonstrare succesive de mai jos. Clonarea deținută nu oferă sursă commitată pentru aceste fragmente exacte, astfel că sunt etichetate drept **reconstrucții simplificate ale stărilor din videoclip**, nu versiuni exacte din depozit. Marcajul de timp apropiat al fiecărei mostre îi identifică contextul înregistrat. Declarațiile de clase și instrucțiunile de la locul apelului sunt prezentate împreună pentru explicație; puneți acele instrucțiuni în metoda de execuție a programului care le conține când asamblați un program rulabil. Diagramele cu tabele descriu modelul de dispecerizare al lecției; machetele reale de memorie, selecția instrucțiunilor și optimizările sunt detalii de implementare.
 
-Lecția acoperă dispecerizarea metodelor, contractele de clasă și de interfață, proiectarea prin moștenire, obiectele de acțiune și un mic singleton. Corpurile implicite ale interfețelor, moștenirea între interfețe, comportamentul lui `base` în constructori și variantele de proprietăți sunt în afara domeniului demonstrat; [limitele lecției](#lesson-boundaries) reunesc excluderile finale.
+Lecția acoperă dispecerizarea metodelor, contractele de clasă și de interfață, proiectarea prin moștenire, obiectele de acțiune și un mic singleton. Corpurile implicite ale interfețelor, moștenirea între interfețe, comportamentul lui `base` în constructori și variantele de proprietăți sunt în afara domeniului demonstrat; [limitele lecției](#limitele-lecției) reunesc excluderile finale.
 
 ## De la metode ascunse la dispecerizarea la timpul execuției
 
